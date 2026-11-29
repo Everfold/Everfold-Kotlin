@@ -7,7 +7,10 @@
     <string name="session_composer_expand">Expand editor</string>
     <string name="session_composer_collapse">Collapse editor</string>
     <string name="session_composer_fullscreen_title">Prompt Editor</string>
-    <string name="session_composer_char_count">%1$d chars</string>
+    <plurals name="session_composer_char_count">
+        <item quantity="one">%1$d char</item>
+        <item quantity="other">%1$d chars</item>
+    </plurals>
     <string name="session_composer_pause">Pause</string>
     <string name="session_composer_resume">Resume</string>
     <string name="session_composer_send_resume">Send and resume</string>

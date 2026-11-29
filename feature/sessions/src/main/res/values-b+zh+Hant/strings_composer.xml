@@ -7,7 +7,9 @@
     <string name="session_composer_expand">展開全螢幕輸入</string>
     <string name="session_composer_collapse">收合全螢幕輸入</string>
     <string name="session_composer_fullscreen_title">全螢幕編輯指令</string>
-    <string name="session_composer_char_count">%1$d 字元</string>
+    <plurals name="session_composer_char_count">
+        <item quantity="other">%1$d 字元</item>
+    </plurals>
     <string name="session_composer_pause">暫停</string>
     <string name="session_composer_resume">恢復執行</string>
     <string name="session_composer_send_resume">傳送並恢復</string>

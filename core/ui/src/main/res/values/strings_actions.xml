@@ -1,5 +1,14 @@
 <resources>
-    <string name="action_group_running">Coordinating %1$d actions…</string>
-    <string name="action_group_paused">Paused · %1$d actions</string>
-    <string name="action_group_completed">Completed %1$d actions</string>
+    <plurals name="action_group_running">
+        <item quantity="one">Coordinating %1$d action…</item>
+        <item quantity="other">Coordinating %1$d actions…</item>
+    </plurals>
+    <plurals name="action_group_paused">
+        <item quantity="one">Paused · %1$d action</item>
+        <item quantity="other">Paused · %1$d actions</item>
+    </plurals>
+    <plurals name="action_group_completed">
+        <item quantity="one">Completed %1$d action</item>
+        <item quantity="other">Completed %1$d actions</item>
+    </plurals>
 </resources>

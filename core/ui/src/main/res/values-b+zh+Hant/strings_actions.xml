@@ -1,5 +1,11 @@
 <resources>
-    <string name="action_group_running">正在協調執行 %1$d 個動作…</string>
-    <string name="action_group_paused">已暫停 · %1$d 個動作</string>
-    <string name="action_group_completed">已完成 %1$d 個動作</string>
+    <plurals name="action_group_running">
+        <item quantity="other">正在協調執行 %1$d 個動作…</item>
+    </plurals>
+    <plurals name="action_group_paused">
+        <item quantity="other">已暫停 · %1$d 個動作</item>
+    </plurals>
+    <plurals name="action_group_completed">
+        <item quantity="other">已完成 %1$d 個動作</item>
+    </plurals>
 </resources>
