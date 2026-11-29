@@ -8,4 +8,8 @@
     <string name="drawer_session_undo">撤销</string>
     <string name="drawer_nodes">节点管理</string>
     <string name="drawer_settings">设置</string>
+    <string name="adaptive_settings_placeholder_title">选择设置分组</string>
+    <string name="adaptive_settings_placeholder_subtitle">在左侧选择一个分组，即可在右侧预览和调整对应选项。</string>
+    <string name="adaptive_nodes_placeholder_title">选择节点配置</string>
+    <string name="adaptive_nodes_placeholder_subtitle">在左侧选择要编辑的节点，或新建一个远程 Relay 节点配置。</string>
 </resources>

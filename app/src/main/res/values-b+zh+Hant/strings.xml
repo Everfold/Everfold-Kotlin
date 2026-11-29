@@ -8,4 +8,8 @@
     <string name="drawer_session_undo">復原</string>
     <string name="drawer_nodes">節點管理</string>
     <string name="drawer_settings">設定</string>
+    <string name="adaptive_settings_placeholder_title">選擇設定分組</string>
+    <string name="adaptive_settings_placeholder_subtitle">在左側選擇一個分組，即可在右側預覽並調整對應選項。</string>
+    <string name="adaptive_nodes_placeholder_title">選擇節點設定</string>
+    <string name="adaptive_nodes_placeholder_subtitle">在左側選擇要編輯的節點，或建立新的遠端 Relay 節點設定。</string>
 </resources>

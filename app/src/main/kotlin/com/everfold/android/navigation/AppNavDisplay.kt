@@ -1,5 +1,7 @@
 package com.everfold.android.navigation
 
+import androidx.annotation.DrawableRes
+import androidx.annotation.StringRes
 import androidx.compose.animation.ContentTransform
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
@@ -9,8 +11,18 @@ import androidx.compose.animation.scaleIn
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.adaptive.ExperimentalMaterial3AdaptiveApi
+import androidx.compose.material3.adaptive.navigation3.ListDetailSceneStrategy
+import androidx.compose.material3.adaptive.navigation3.rememberListDetailSceneStrategy
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
 import androidx.navigation3.runtime.EntryProviderScope
 import androidx.navigation3.runtime.NavBackStack
@@ -18,6 +30,9 @@ import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
+import com.everfold.android.R
+import com.everfold.core.designsystem.component.EverfoldEmptyState
+import com.everfold.core.designsystem.icon.EverfoldIcons
 import com.everfold.core.designsystem.theme.LocalAnimationSpeed
 import com.everfold.core.designsystem.theme.effectsSpecFor
 import com.everfold.core.designsystem.theme.spatialSpecFor
@@ -37,7 +52,10 @@ import com.everfold.feature.settings.screen.SessionSettingsScreen
 
 private const val FADE_THROUGH_INITIAL_SCALE = 0.92f
 private const val SLIDE_DIVISOR = 12
+private const val NODES_SCENE_KEY = "nodes"
+private const val SETTINGS_SCENE_KEY = "settings"
 
+@OptIn(ExperimentalMaterial3AdaptiveApi::class)
 @Composable
 internal fun AppNavDisplay(
     backStack: NavBackStack<NavKey>,
@@ -51,6 +69,7 @@ internal fun AppNavDisplay(
     onOpenDrawer: (() -> Unit)?,
 ) {
     val animationSpeed = LocalAnimationSpeed.current
+    val listDetailStrategy = rememberListDetailSceneStrategy<NavKey>()
     val popBack: () -> Unit = {
         onDismissIme()
         if (backStack.size > 1) backStack.removeAt(backStack.lastIndex)
@@ -64,6 +83,7 @@ internal fun AppNavDisplay(
                 rememberSaveableStateHolderNavEntryDecorator(),
                 rememberViewModelStoreNavEntryDecorator(),
             ),
+        sceneStrategies = listOf(listDetailStrategy),
         transitionSpec = {
             if (backStack.size > 1) forwardSlideTransition(animationSpeed) else peerFadeThroughTransition(animationSpeed)
         },
@@ -87,48 +107,86 @@ internal fun AppNavDisplay(
                 entry<AppDestination.ArchivedSessions> {
                     ArchivedSessionsScreen(onBack = popBack, onSelectSession = onSelectSessionFromSubPage)
                 }
-                entry<AppDestination.Nodes> {
-                    NodesScreen(
-                        onOpenDrawer = onOpenDrawer,
-                        onCreateNode = {
-                            onDismissIme()
-                            backStack.add(AppDestination.NodeEditor(profileId = null))
-                        },
-                        onEditNode = { profileId ->
-                            onDismissIme()
-                            backStack.add(AppDestination.NodeEditor(profileId = profileId))
-                        },
-                    )
-                }
-                entry<AppDestination.NodeEditor> { key ->
-                    NodeEditorScreen(
-                        profileId = key.profileId,
-                        onBack = popBack,
-                    )
-                }
+                nodesEntries(backStack = backStack, onOpenDrawer = onOpenDrawer, onDismissIme = onDismissIme, onBack = popBack)
                 settingsEntries(backStack = backStack, onOpenDrawer = onOpenDrawer, onDismissIme = onDismissIme, onBack = popBack)
             },
     )
 }
 
+@OptIn(ExperimentalMaterial3AdaptiveApi::class)
+private fun EntryProviderScope<NavKey>.nodesEntries(
+    backStack: NavBackStack<NavKey>,
+    onOpenDrawer: (() -> Unit)?,
+    onDismissIme: () -> Unit,
+    onBack: () -> Unit,
+) {
+    entry<AppDestination.Nodes>(
+        metadata =
+            ListDetailSceneStrategy.listPane(
+                sceneKey = NODES_SCENE_KEY,
+                detailPlaceholder = {
+                    AdaptiveDetailPlaceholder(
+                        iconRes = EverfoldIcons.Hub,
+                        titleRes = R.string.adaptive_nodes_placeholder_title,
+                        subtitleRes = R.string.adaptive_nodes_placeholder_subtitle,
+                    )
+                },
+            ),
+    ) {
+        NodesScreen(
+            onOpenDrawer = onOpenDrawer,
+            onCreateNode = {
+                onDismissIme()
+                backStack.openDetail(AppDestination.NodeEditor(profileId = null)) { it is AppDestination.NodeEditor }
+            },
+            onEditNode = { profileId ->
+                onDismissIme()
+                backStack.openDetail(AppDestination.NodeEditor(profileId = profileId)) { it is AppDestination.NodeEditor }
+            },
+        )
+    }
+    entry<AppDestination.NodeEditor>(
+        metadata = ListDetailSceneStrategy.detailPane(sceneKey = NODES_SCENE_KEY),
+    ) { key ->
+        NodeEditorScreen(
+            profileId = key.profileId,
+            onBack = onBack,
+        )
+    }
+}
+
+@OptIn(ExperimentalMaterial3AdaptiveApi::class)
 private fun EntryProviderScope<NavKey>.settingsEntries(
     backStack: NavBackStack<NavKey>,
     onOpenDrawer: (() -> Unit)?,
     onDismissIme: () -> Unit,
     onBack: () -> Unit,
 ) {
-    entry<AppDestination.Settings> {
+    val detailMetadata = ListDetailSceneStrategy.detailPane(sceneKey = SETTINGS_SCENE_KEY)
+    entry<AppDestination.Settings>(
+        metadata =
+            ListDetailSceneStrategy.listPane(
+                sceneKey = SETTINGS_SCENE_KEY,
+                detailPlaceholder = {
+                    AdaptiveDetailPlaceholder(
+                        iconRes = EverfoldIcons.Tune,
+                        titleRes = R.string.adaptive_settings_placeholder_title,
+                        subtitleRes = R.string.adaptive_settings_placeholder_subtitle,
+                    )
+                },
+            ),
+    ) {
         SettingsScreen(
             onOpenDrawer = onOpenDrawer,
             onOpenSection = { section ->
                 onDismissIme()
-                backStack.add(section.toDestination())
+                backStack.openDetail(section.toDestination(), NavKey::isSettingsDetail)
             },
         )
     }
-    entry<AppDestination.SettingsAppearance> { AppearanceSettingsScreen(onBack = onBack) }
-    entry<AppDestination.SettingsLanguage> { LanguageSettingsScreen(onBack = onBack) }
-    entry<AppDestination.SettingsSessions> {
+    entry<AppDestination.SettingsAppearance>(metadata = detailMetadata) { AppearanceSettingsScreen(onBack = onBack) }
+    entry<AppDestination.SettingsLanguage>(metadata = detailMetadata) { LanguageSettingsScreen(onBack = onBack) }
+    entry<AppDestination.SettingsSessions>(metadata = detailMetadata) {
         SessionSettingsScreen(
             onBack = onBack,
             onOpenArchivedSessions = {
@@ -137,9 +195,46 @@ private fun EntryProviderScope<NavKey>.settingsEntries(
             },
         )
     }
-    entry<AppDestination.SettingsPermissions> { PermissionsSettingsScreen(onBack = onBack) }
-    entry<AppDestination.SettingsAbout> { AboutSettingsScreen(onBack = onBack) }
+    entry<AppDestination.SettingsPermissions>(metadata = detailMetadata) { PermissionsSettingsScreen(onBack = onBack) }
+    entry<AppDestination.SettingsAbout>(metadata = detailMetadata) { AboutSettingsScreen(onBack = onBack) }
 }
+
+@Composable
+private fun AdaptiveDetailPlaceholder(
+    @DrawableRes iconRes: Int,
+    @StringRes titleRes: Int,
+    @StringRes subtitleRes: Int,
+    modifier: Modifier = Modifier,
+) {
+    Box(
+        modifier = modifier.fillMaxSize().padding(32.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        EverfoldEmptyState(
+            iconRes = iconRes,
+            title = stringResource(titleRes),
+            subtitle = stringResource(subtitleRes),
+        )
+    }
+}
+
+private fun NavBackStack<NavKey>.openDetail(
+    target: AppDestination,
+    isDetailInGroup: (NavKey) -> Boolean,
+) {
+    if (lastOrNull() == target) return
+    while (lastOrNull()?.let(isDetailInGroup) == true) {
+        removeAt(lastIndex)
+    }
+    add(target)
+}
+
+private fun NavKey.isSettingsDetail(): Boolean =
+    this is AppDestination.SettingsAppearance ||
+        this is AppDestination.SettingsLanguage ||
+        this is AppDestination.SettingsSessions ||
+        this is AppDestination.SettingsPermissions ||
+        this is AppDestination.SettingsAbout
 
 private fun peerFadeThroughTransition(speed: AnimationSpeed): ContentTransform =
     if (speed == AnimationSpeed.OFF) {
