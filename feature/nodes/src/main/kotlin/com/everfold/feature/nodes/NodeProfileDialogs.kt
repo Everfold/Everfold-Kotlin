@@ -7,9 +7,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.StickyNote2
 import androidx.compose.material.icons.rounded.DeleteOutline
 import androidx.compose.material.icons.rounded.Edit
-import androidx.compose.material.icons.rounded.StickyNote2
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -68,7 +68,7 @@ internal fun NodeProfileActionSheet(
                 }
                 EverfoldGroupedItem(index = 1, count = 2, onClick = onEditNote) {
                     NodeSheetRow(
-                        icon = Icons.Rounded.StickyNote2,
+                        icon = Icons.AutoMirrored.Rounded.StickyNote2,
                         label = stringResource(R.string.nodes_action_edit_note),
                     )
                 }
