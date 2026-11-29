@@ -49,6 +49,42 @@ enum class AppLanguage(
     SIMPLIFIED_CHINESE("zh-Hans"),
     TRADITIONAL_CHINESE("zh-Hant"),
     ENGLISH("en"),
+    ;
+
+    companion object {
+        fun fromLanguageTag(tag: String?): AppLanguage {
+            val normalized =
+                tag
+                    ?.trim()
+                    ?.lowercase()
+                    ?.replace('_', '-')
+                    .orEmpty()
+            return when {
+                normalized.isEmpty() -> {
+                    SYSTEM
+                }
+
+                normalized.startsWith("zh-hans") || normalized == "zh-cn" || normalized == "zh-sg" -> {
+                    SIMPLIFIED_CHINESE
+                }
+
+                normalized.startsWith("zh-hant") ||
+                    normalized == "zh-tw" ||
+                    normalized == "zh-hk" ||
+                    normalized == "zh-mo" -> {
+                    TRADITIONAL_CHINESE
+                }
+
+                normalized == "en" || normalized.startsWith("en-") -> {
+                    ENGLISH
+                }
+
+                else -> {
+                    SYSTEM
+                }
+            }
+        }
+    }
 }
 
 enum class ChatTextSize(
