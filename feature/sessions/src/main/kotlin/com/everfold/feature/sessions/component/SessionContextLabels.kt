@@ -2,7 +2,6 @@ package com.everfold.feature.sessions.component
 
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
@@ -98,7 +97,6 @@ internal fun WorkspacePermissionBadge(
     )
 }
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun WorkspaceCapabilityChips(
     capabilities: ImmutableSet<WorkspaceCapability>,

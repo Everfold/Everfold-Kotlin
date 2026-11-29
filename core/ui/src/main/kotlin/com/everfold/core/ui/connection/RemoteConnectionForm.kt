@@ -2,7 +2,6 @@ package com.everfold.core.ui.connection
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -147,7 +146,6 @@ private fun ProfileMetaFields(
     }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun NatsConfigSection(
     config: RemoteTransportConfig.Nats,
@@ -206,7 +204,6 @@ private fun NatsConfigSection(
     }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun ZenohConfigSection(
     config: RemoteTransportConfig.Zenoh,

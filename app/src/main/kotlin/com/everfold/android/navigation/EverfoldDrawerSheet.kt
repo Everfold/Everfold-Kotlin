@@ -1,6 +1,5 @@
 package com.everfold.android.navigation
 
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -233,7 +232,6 @@ private fun DrawerSectionLabel(text: String) {
     )
 }
 
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun DrawerSessionItem(
     summary: AgentSessionSummary,
