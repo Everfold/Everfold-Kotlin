@@ -79,10 +79,10 @@ internal fun SessionFullscreenComposerDialog(
         } else {
             R.string.session_detail_composer_hint
         }
-    val backModifier = rememberDismissBackModifier(onDismiss = onDismiss)
+    val backProgress = rememberDismissBackProgress(onDismiss = onDismiss)
 
     Surface(
-        modifier = modifier.fillMaxSize().then(backModifier),
+        modifier = modifier.fillMaxSize().dismissBackEffect(backProgress),
         color = MaterialTheme.colorScheme.surface,
     ) {
         Column(
@@ -128,7 +128,7 @@ internal fun SessionFullscreenComposerDialog(
 }
 
 @Composable
-private fun rememberDismissBackModifier(onDismiss: () -> Unit): Modifier {
+private fun rememberDismissBackProgress(onDismiss: () -> Unit): Float {
     var backProgress by remember { mutableFloatStateOf(0f) }
     PredictiveBackHandler { progress ->
         try {
@@ -138,13 +138,16 @@ private fun rememberDismissBackModifier(onDismiss: () -> Unit): Modifier {
             backProgress = 0f
         }
     }
-    return Modifier.graphicsLayer {
-        val scale = 1f - backProgress * PREDICTIVE_BACK_SCALE_FACTOR
+    return backProgress
+}
+
+private fun Modifier.dismissBackEffect(progress: Float): Modifier =
+    graphicsLayer {
+        val scale = 1f - progress * PREDICTIVE_BACK_SCALE_FACTOR
         scaleX = scale
         scaleY = scale
-        alpha = 1f - backProgress * PREDICTIVE_BACK_ALPHA_FACTOR
+        alpha = 1f - progress * PREDICTIVE_BACK_ALPHA_FACTOR
     }
-}
 
 @Composable
 private fun FullscreenFooter(

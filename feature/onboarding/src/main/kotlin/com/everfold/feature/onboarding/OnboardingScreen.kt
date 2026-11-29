@@ -106,8 +106,8 @@ fun OnboardingScreen(
         focusManager.clearFocus(force = true)
         keyboardController?.hide()
     }
-    val backModifier =
-        rememberOnboardingBackModifier(
+    val backProgress =
+        rememberOnboardingBackProgress(
             enabled = state.step != OnboardingStep.SHOWCASE && !state.isConnecting,
             onBack = {
                 dismissIme()
@@ -152,15 +152,15 @@ fun OnboardingScreen(
         pagerState = pagerState,
         animationSpeed = animationSpeed,
         actions = actions,
-        modifier = modifier.then(backModifier),
+        modifier = modifier.onboardingBackEffect(backProgress),
     )
 }
 
 @Composable
-private fun rememberOnboardingBackModifier(
+private fun rememberOnboardingBackProgress(
     enabled: Boolean,
     onBack: () -> Unit,
-): Modifier {
+): Float {
     var backProgress by remember { mutableFloatStateOf(0f) }
     PredictiveBackHandler(enabled = enabled) { progress ->
         try {
@@ -170,13 +170,16 @@ private fun rememberOnboardingBackModifier(
             backProgress = 0f
         }
     }
-    return Modifier.graphicsLayer {
-        val scale = 1f - backProgress * PREDICTIVE_BACK_SCALE_FACTOR
+    return backProgress
+}
+
+private fun Modifier.onboardingBackEffect(progress: Float): Modifier =
+    graphicsLayer {
+        val scale = 1f - progress * PREDICTIVE_BACK_SCALE_FACTOR
         scaleX = scale
         scaleY = scale
-        translationX = size.width * backProgress * PREDICTIVE_BACK_SHIFT_FACTOR
+        translationX = size.width * progress * PREDICTIVE_BACK_SHIFT_FACTOR
     }
-}
 
 @Composable
 private fun OnboardingScaffold(
