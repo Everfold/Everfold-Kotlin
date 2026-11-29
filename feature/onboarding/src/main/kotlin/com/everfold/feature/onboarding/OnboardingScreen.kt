@@ -71,7 +71,7 @@ import com.everfold.feature.onboarding.step.OnboardingRemoteStep
 import com.everfold.feature.onboarding.step.OnboardingShowcaseStep
 import com.everfold.feature.onboarding.step.SHOWCASE_PAGE_COUNT
 import kotlinx.coroutines.launch
-import org.koin.androidx.compose.koinViewModel
+import org.koin.compose.viewmodel.koinViewModel
 import com.everfold.core.ui.R as CoreUiR
 
 private const val STEP_SLIDE_DIVISOR = 10

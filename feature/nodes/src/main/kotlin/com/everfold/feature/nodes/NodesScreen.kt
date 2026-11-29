@@ -40,7 +40,7 @@ import com.everfold.core.model.ConnectionProfile
 import com.everfold.core.ui.connection.labelRes
 import kotlinx.collections.immutable.ImmutableSet
 import kotlinx.collections.immutable.toImmutableList
-import org.koin.androidx.compose.koinViewModel
+import org.koin.compose.viewmodel.koinViewModel
 import com.everfold.core.ui.R as CoreUiR
 
 private const val FAB_COLLAPSE_THRESHOLD_PX = 32

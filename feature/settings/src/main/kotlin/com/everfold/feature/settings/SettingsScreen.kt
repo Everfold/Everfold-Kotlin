@@ -49,7 +49,7 @@ import com.everfold.core.ui.language.summaryLabel
 import com.everfold.core.ui.system.SystemPermissionStatus
 import com.everfold.core.ui.system.readSystemPermissionStatus
 import com.everfold.feature.settings.screen.labelRes
-import org.koin.androidx.compose.koinViewModel
+import org.koin.compose.viewmodel.koinViewModel
 import com.everfold.core.ui.R as CoreUiR
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)

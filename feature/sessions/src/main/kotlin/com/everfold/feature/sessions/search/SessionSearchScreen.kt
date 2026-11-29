@@ -71,7 +71,7 @@ import com.everfold.core.model.LoopState
 import com.everfold.feature.sessions.R
 import com.everfold.feature.sessions.clearFocusOnTouch
 import com.everfold.feature.sessions.component.SyncedBasicTextField
-import org.koin.androidx.compose.koinViewModel
+import org.koin.compose.viewmodel.koinViewModel
 import com.everfold.core.ui.R as CoreUiR
 
 private const val SEARCH_BODY_INITIAL_SCALE = 0.98f

@@ -58,7 +58,7 @@ import com.everfold.feature.sessions.component.SessionDetailTopBar
 import com.everfold.feature.sessions.component.SessionFullscreenComposerDialog
 import com.everfold.feature.sessions.component.SessionMessageList
 import com.everfold.feature.sessions.component.SessionModelEffortSheet
-import org.koin.androidx.compose.koinViewModel
+import org.koin.compose.viewmodel.koinViewModel
 
 private const val SESSION_BODY_INITIAL_SCALE = 0.96f
 

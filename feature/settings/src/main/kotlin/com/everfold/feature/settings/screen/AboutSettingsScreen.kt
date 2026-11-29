@@ -34,7 +34,7 @@ import com.everfold.core.model.AppInfo
 import com.everfold.feature.settings.R
 import com.everfold.feature.settings.SettingsViewModel
 import com.everfold.feature.settings.system.openUrlInCustomTab
-import org.koin.androidx.compose.koinViewModel
+import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
 fun AboutSettingsScreen(

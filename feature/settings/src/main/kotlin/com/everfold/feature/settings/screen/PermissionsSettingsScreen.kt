@@ -18,7 +18,7 @@ import com.everfold.core.model.NotificationPreferences
 import com.everfold.core.ui.system.SystemPermissionsCard
 import com.everfold.feature.settings.R
 import com.everfold.feature.settings.SettingsViewModel
-import org.koin.androidx.compose.koinViewModel
+import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
 fun PermissionsSettingsScreen(

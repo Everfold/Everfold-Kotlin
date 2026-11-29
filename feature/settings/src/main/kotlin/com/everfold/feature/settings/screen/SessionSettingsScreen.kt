@@ -35,7 +35,7 @@ import com.everfold.core.model.AppPreferences
 import com.everfold.core.model.ChatTextSize
 import com.everfold.feature.settings.R
 import com.everfold.feature.settings.SettingsViewModel
-import org.koin.androidx.compose.koinViewModel
+import org.koin.compose.viewmodel.koinViewModel
 
 private const val BASE_PREVIEW_SP = 14f
 

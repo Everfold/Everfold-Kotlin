@@ -47,7 +47,7 @@ import com.everfold.core.model.AgentSessionSummary
 import com.everfold.feature.sessions.R
 import com.everfold.feature.sessions.component.DeleteSessionDialog
 import com.everfold.feature.sessions.labelRes
-import org.koin.androidx.compose.koinViewModel
+import org.koin.compose.viewmodel.koinViewModel
 import com.everfold.core.ui.R as CoreUiR
 
 private const val MAX_PREVIEW_LINES = 2

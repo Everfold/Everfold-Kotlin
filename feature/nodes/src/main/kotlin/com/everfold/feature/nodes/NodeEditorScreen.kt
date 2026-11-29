@@ -42,7 +42,7 @@ import com.everfold.core.designsystem.icon.EverfoldIcons
 import com.everfold.core.model.RemoteTransportConfig
 import com.everfold.core.ui.connection.RemoteConnectionForm
 import com.everfold.core.ui.connection.labelRes
-import org.koin.androidx.compose.koinViewModel
+import org.koin.compose.viewmodel.koinViewModel
 import com.everfold.core.ui.R as CoreUiR
 
 @OptIn(ExperimentalMaterial3Api::class)

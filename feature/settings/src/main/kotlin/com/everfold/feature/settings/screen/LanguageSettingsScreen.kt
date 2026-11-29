@@ -14,7 +14,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.everfold.core.ui.language.LanguagePickerList
 import com.everfold.feature.settings.R
 import com.everfold.feature.settings.SettingsViewModel
-import org.koin.androidx.compose.koinViewModel
+import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
 fun LanguageSettingsScreen(

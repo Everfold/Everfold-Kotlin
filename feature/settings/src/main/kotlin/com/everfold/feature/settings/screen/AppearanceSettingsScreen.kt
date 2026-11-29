@@ -35,7 +35,7 @@ import com.everfold.core.ui.appearance.MonetDynamicCard
 import com.everfold.core.ui.appearance.ThemeModeSection
 import com.everfold.feature.settings.R
 import com.everfold.feature.settings.SettingsViewModel
-import org.koin.androidx.compose.koinViewModel
+import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
 fun AppearanceSettingsScreen(
