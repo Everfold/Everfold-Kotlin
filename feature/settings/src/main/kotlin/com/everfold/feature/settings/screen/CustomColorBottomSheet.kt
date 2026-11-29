@@ -16,7 +16,9 @@ import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.rememberSliderState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -116,6 +118,7 @@ private fun SheetHeaderRow(onDismiss: () -> Unit) {
     }
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun ChannelSlider(
     label: String,
@@ -123,6 +126,16 @@ private fun ChannelSlider(
     accentColor: Color,
     onValueChange: (Int) -> Unit,
 ) {
+    val sliderState =
+        rememberSliderState(
+            value = value.toFloat(),
+            trackRange = 0f..MAX_CHANNEL.toFloat(),
+        )
+    LaunchedEffect(value) {
+        if (sliderState.value.roundToInt() != value) {
+            sliderState.value = value.toFloat()
+        }
+    }
     Row(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -133,9 +146,11 @@ private fun ChannelSlider(
             modifier = Modifier.width(CHANNEL_LABEL_WIDTH_DP.dp),
         )
         Slider(
-            value = value.toFloat(),
-            onValueChange = { onValueChange(it.roundToInt()) },
-            valueRange = 0f..MAX_CHANNEL.toFloat(),
+            state = sliderState,
+            onValueChange = { next ->
+                sliderState.value = next
+                onValueChange(next.roundToInt())
+            },
             colors =
                 SliderDefaults.colors(
                     thumbColor = accentColor,
