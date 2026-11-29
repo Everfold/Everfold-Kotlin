@@ -1,6 +1,6 @@
 package com.everfold.feature.onboarding
 
-import androidx.activity.compose.BackHandler
+import androidx.activity.compose.PredictiveBackHandler
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.ContentTransform
 import androidx.compose.animation.EnterTransition
@@ -38,9 +38,13 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.painterResource
@@ -71,6 +75,8 @@ import org.koin.androidx.compose.koinViewModel
 import com.everfold.core.ui.R as CoreUiR
 
 private const val STEP_SLIDE_DIVISOR = 10
+private const val PREDICTIVE_BACK_SCALE_FACTOR = 0.04f
+private const val PREDICTIVE_BACK_SHIFT_FACTOR = 0.08f
 
 private data class OnboardingActions(
     val onBack: () -> Unit,
@@ -100,11 +106,14 @@ fun OnboardingScreen(
         focusManager.clearFocus(force = true)
         keyboardController?.hide()
     }
-
-    BackHandler(enabled = state.step != OnboardingStep.SHOWCASE && !state.isConnecting) {
-        dismissIme()
-        viewModel.previousStep()
-    }
+    val backModifier =
+        rememberOnboardingBackModifier(
+            enabled = state.step != OnboardingStep.SHOWCASE && !state.isConnecting,
+            onBack = {
+                dismissIme()
+                viewModel.previousStep()
+            },
+        )
 
     val actions =
         OnboardingActions(
@@ -143,8 +152,30 @@ fun OnboardingScreen(
         pagerState = pagerState,
         animationSpeed = animationSpeed,
         actions = actions,
-        modifier = modifier,
+        modifier = modifier.then(backModifier),
     )
+}
+
+@Composable
+private fun rememberOnboardingBackModifier(
+    enabled: Boolean,
+    onBack: () -> Unit,
+): Modifier {
+    var backProgress by remember { mutableFloatStateOf(0f) }
+    PredictiveBackHandler(enabled = enabled) { progress ->
+        try {
+            progress.collect { event -> backProgress = event.progress }
+            onBack()
+        } finally {
+            backProgress = 0f
+        }
+    }
+    return Modifier.graphicsLayer {
+        val scale = 1f - backProgress * PREDICTIVE_BACK_SCALE_FACTOR
+        scaleX = scale
+        scaleY = scale
+        translationX = size.width * backProgress * PREDICTIVE_BACK_SHIFT_FACTOR
+    }
 }
 
 @Composable

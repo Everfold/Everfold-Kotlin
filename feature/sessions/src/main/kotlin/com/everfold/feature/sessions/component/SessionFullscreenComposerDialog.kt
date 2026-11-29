@@ -1,6 +1,6 @@
 package com.everfold.feature.sessions.component
 
-import androidx.activity.compose.BackHandler
+import androidx.activity.compose.PredictiveBackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -29,11 +29,15 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
@@ -46,6 +50,9 @@ import com.everfold.core.model.SessionAttachment
 import com.everfold.feature.sessions.R
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.coroutines.flow.distinctUntilChanged
+
+private const val PREDICTIVE_BACK_SCALE_FACTOR = 0.08f
+private const val PREDICTIVE_BACK_ALPHA_FACTOR = 0.15f
 
 @Composable
 internal fun SessionFullscreenComposerDialog(
@@ -72,9 +79,12 @@ internal fun SessionFullscreenComposerDialog(
         } else {
             R.string.session_detail_composer_hint
         }
+    val backModifier = rememberDismissBackModifier(onDismiss = onDismiss)
 
-    BackHandler(onBack = onDismiss)
-    Surface(modifier = modifier.fillMaxSize(), color = MaterialTheme.colorScheme.surface) {
+    Surface(
+        modifier = modifier.fillMaxSize().then(backModifier),
+        color = MaterialTheme.colorScheme.surface,
+    ) {
         Column(
             modifier =
                 Modifier
@@ -114,6 +124,25 @@ internal fun SessionFullscreenComposerDialog(
                 )
             }
         }
+    }
+}
+
+@Composable
+private fun rememberDismissBackModifier(onDismiss: () -> Unit): Modifier {
+    var backProgress by remember { mutableFloatStateOf(0f) }
+    PredictiveBackHandler { progress ->
+        try {
+            progress.collect { event -> backProgress = event.progress }
+            onDismiss()
+        } finally {
+            backProgress = 0f
+        }
+    }
+    return Modifier.graphicsLayer {
+        val scale = 1f - backProgress * PREDICTIVE_BACK_SCALE_FACTOR
+        scaleX = scale
+        scaleY = scale
+        alpha = 1f - backProgress * PREDICTIVE_BACK_ALPHA_FACTOR
     }
 }
 

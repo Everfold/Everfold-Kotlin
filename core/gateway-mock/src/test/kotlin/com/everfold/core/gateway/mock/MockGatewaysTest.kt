@@ -22,6 +22,7 @@ import com.everfold.core.model.ThemePreferences
 import com.everfold.core.model.ZenohAccessMode
 import com.everfold.core.model.ZenohAuthType
 import com.everfold.core.model.ZenohProtocol
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.advanceUntilIdle
@@ -33,6 +34,7 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
+@OptIn(ExperimentalCoroutinesApi::class)
 class MockGatewaysTest {
     @Test
     fun connectPopulatesNodesAndWelcomeSession() =
