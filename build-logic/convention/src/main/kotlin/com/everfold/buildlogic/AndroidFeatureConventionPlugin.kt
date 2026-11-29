@@ -28,7 +28,8 @@ class AndroidFeatureConventionPlugin : Plugin<Project> {
 
                 val koinBom = libs.findLibrary("koin-bom").get()
                 add("implementation", platform(koinBom))
-                add("implementation", libs.findLibrary("koin-androidx-compose").get())
+                add("implementation", libs.findLibrary("koin-compose").get())
+                add("implementation", libs.findLibrary("koin-compose-viewmodel").get())
 
                 add("testImplementation", libs.findLibrary("junit").get())
                 add("testImplementation", libs.findLibrary("kotlinx-coroutines-test").get())
