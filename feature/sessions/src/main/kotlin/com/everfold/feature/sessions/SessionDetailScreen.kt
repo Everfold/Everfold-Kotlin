@@ -63,7 +63,7 @@ import org.koin.compose.viewmodel.koinViewModel
 private const val SESSION_BODY_INITIAL_SCALE = 0.96f
 
 private class ScreenActions(
-    val onOpenDrawer: () -> Unit,
+    val onOpenDrawer: (() -> Unit)?,
     val onNewSession: () -> Unit,
     val onOpenSessionMenu: (AgentSessionSummary) -> Unit,
     val onOpenNodes: () -> Unit,
@@ -82,7 +82,7 @@ private class ScreenActions(
 @Composable
 fun SessionDetailScreen(
     sessionId: String?,
-    onOpenDrawer: () -> Unit,
+    onOpenDrawer: (() -> Unit)?,
     onSessionCreate: (String) -> Unit,
     onNewSession: () -> Unit,
     onOpenSessionMenu: (AgentSessionSummary) -> Unit,
@@ -146,7 +146,7 @@ private fun SessionDetailScreenContent(
                 SessionDetailTopBar(
                     state = state,
                     scrollBehavior = scrollBehavior,
-                    onOpenDrawer = { dismissIme().also { actions.onOpenDrawer() } },
+                    onOpenDrawer = actions.onOpenDrawer?.let { openDrawer -> { dismissIme().also { openDrawer() } } },
                     onContextClick = handleContextClick,
                     onNewSession = { dismissIme().also { actions.onNewSession() } },
                     onOpenMenu = { summary -> dismissIme().also { actions.onOpenSessionMenu(summary) } },

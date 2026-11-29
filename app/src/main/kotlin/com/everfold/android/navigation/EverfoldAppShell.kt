@@ -6,10 +6,12 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.material3.DrawerState
 import androidx.compose.material3.DrawerValue
 import androidx.compose.material3.ModalNavigationDrawer
+import androidx.compose.material3.PermanentNavigationDrawer
 import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
+import androidx.compose.material3.adaptive.currentWindowAdaptiveInfoV2
 import androidx.compose.material3.rememberDrawerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -29,6 +31,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.rememberNavBackStack
+import androidx.window.core.layout.WindowSizeClass
 import com.everfold.android.R
 import com.everfold.core.designsystem.theme.LocalAnimationSpeed
 import com.everfold.core.designsystem.theme.toMotionDurationScale
@@ -57,6 +60,7 @@ internal fun EverfoldAppShell(
     val keyboardController = LocalSoftwareKeyboardController.current
     val snackbarHostState = remember { SnackbarHostState() }
     val actionController = rememberSessionActionController()
+    val isExpanded = isExpandedScreen()
 
     val dismissIme: () -> Unit = {
         focusManager.clearFocus(force = true)
@@ -77,6 +81,7 @@ internal fun EverfoldAppShell(
 
     Box(modifier = modifier.fillMaxSize()) {
         EverfoldShellDrawer(
+            isExpandedScreen = isExpanded,
             drawerState = drawerState,
             sessions = sessions,
             backStack = backStack,
@@ -107,6 +112,7 @@ internal fun EverfoldAppShell(
 
 @Composable
 private fun EverfoldShellDrawer(
+    isExpandedScreen: Boolean,
     drawerState: DrawerState,
     sessions: ImmutableList<AgentSessionSummary>,
     backStack: NavBackStack<NavKey>,
@@ -119,34 +125,31 @@ private fun EverfoldShellDrawer(
 ) {
     fun openRoot(target: AppDestination) {
         backStack.replaceRoot(target)
-        onToggleDrawer(false)
+        if (!isExpandedScreen) onToggleDrawer(false)
     }
 
     fun pushFromDrawer(target: AppDestination) {
         if (currentRoute != target) backStack.add(target)
-        onToggleDrawer(false)
+        if (!isExpandedScreen) onToggleDrawer(false)
     }
 
-    ModalNavigationDrawer(
-        modifier = Modifier.fillMaxSize(),
-        drawerState = drawerState,
-        gesturesEnabled = currentRoute.isRootDestination(),
-        drawerContent = {
-            EverfoldDrawerContent(
-                sessions = sessions,
-                currentRoute = currentRoute,
-                activeSessionId = activeSessionId,
-                onOpenSearch = { pushFromDrawer(AppDestination.SessionSearch) },
-                onOpenArchive = { pushFromDrawer(AppDestination.ArchivedSessions) },
-                onSelectSession = { sessionId ->
-                    onActiveSessionChange(sessionId)
-                    openRoot(AppDestination.Session)
-                },
-                onSessionLongClick = onOpenSessionMenu,
-                onOpenRoot = ::openRoot,
-            )
-        },
-    ) {
+    val drawerContent: @Composable () -> Unit = {
+        EverfoldDrawerContent(
+            isPermanent = isExpandedScreen,
+            sessions = sessions,
+            currentRoute = currentRoute,
+            activeSessionId = activeSessionId,
+            onOpenSearch = { pushFromDrawer(AppDestination.SessionSearch) },
+            onOpenArchive = { pushFromDrawer(AppDestination.ArchivedSessions) },
+            onSelectSession = { sessionId ->
+                onActiveSessionChange(sessionId)
+                openRoot(AppDestination.Session)
+            },
+            onSessionLongClick = onOpenSessionMenu,
+            onOpenRoot = ::openRoot,
+        )
+    }
+    val navContent: @Composable ((() -> Unit)?) -> Unit = { openDrawerAction ->
         AppNavDisplay(
             backStack = backStack,
             activeSessionId = activeSessionId,
@@ -160,8 +163,23 @@ private fun EverfoldShellDrawer(
             onOpenSessionMenu = onOpenSessionMenu,
             onOpenNodes = { openRoot(AppDestination.Nodes) },
             onDismissIme = onDismissIme,
-            onOpenDrawer = { onToggleDrawer(true) },
+            onOpenDrawer = openDrawerAction,
         )
+    }
+
+    if (isExpandedScreen) {
+        PermanentNavigationDrawer(modifier = Modifier.fillMaxSize(), drawerContent = drawerContent) {
+            navContent(null)
+        }
+    } else {
+        ModalNavigationDrawer(
+            modifier = Modifier.fillMaxSize(),
+            drawerState = drawerState,
+            gesturesEnabled = currentRoute.isRootDestination(),
+            drawerContent = drawerContent,
+        ) {
+            navContent { onToggleDrawer(true) }
+        }
     }
 }
 
@@ -199,6 +217,7 @@ private fun ShellOverlays(
 
 @Composable
 private fun EverfoldDrawerContent(
+    isPermanent: Boolean,
     sessions: ImmutableList<AgentSessionSummary>,
     currentRoute: AppDestination,
     activeSessionId: String?,
@@ -209,6 +228,7 @@ private fun EverfoldDrawerContent(
     onOpenRoot: (AppDestination) -> Unit,
 ) {
     EverfoldDrawerSheet(
+        isPermanent = isPermanent,
         sessions = sessions,
         isNewSessionSelected = currentRoute is AppDestination.Session && activeSessionId == null,
         activeSessionId = if (currentRoute is AppDestination.Session) activeSessionId else null,
@@ -259,3 +279,9 @@ private fun NavBackStack<NavKey>.replaceRoot(target: AppDestination) {
 
 private fun AppDestination.isRootDestination(): Boolean =
     this is AppDestination.Session || this is AppDestination.Nodes || this is AppDestination.Settings
+
+@Composable
+private fun isExpandedScreen(): Boolean =
+    currentWindowAdaptiveInfoV2()
+        .windowSizeClass
+        .isWidthAtLeastBreakpoint(WindowSizeClass.WIDTH_DP_EXPANDED_LOWER_BOUND)

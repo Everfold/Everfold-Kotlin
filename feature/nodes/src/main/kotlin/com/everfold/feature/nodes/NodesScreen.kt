@@ -47,7 +47,7 @@ private const val FAB_COLLAPSE_THRESHOLD_PX = 32
 
 @Composable
 fun NodesScreen(
-    onOpenDrawer: () -> Unit,
+    onOpenDrawer: (() -> Unit)?,
     onCreateNode: () -> Unit,
     onEditNode: (String) -> Unit,
     modifier: Modifier = Modifier,
@@ -105,7 +105,7 @@ fun NodesScreen(
 @Composable
 private fun NodesScaffold(
     state: NodesUiState,
-    onOpenDrawer: () -> Unit,
+    onOpenDrawer: (() -> Unit)?,
     onCreateNode: () -> Unit,
     onDisconnectAll: () -> Unit,
     onDisconnectProfile: (String) -> Unit,
@@ -128,11 +128,13 @@ private fun NodesScaffold(
         topBar = {
             LargeFlexibleTopAppBar(
                 navigationIcon = {
-                    IconButton(onClick = onOpenDrawer, shapes = IconButtonDefaults.shapes()) {
-                        Icon(
-                            painter = painterResource(EverfoldIcons.Menu),
-                            contentDescription = stringResource(CoreUiR.string.common_open_menu),
-                        )
+                    if (onOpenDrawer != null) {
+                        IconButton(onClick = onOpenDrawer, shapes = IconButtonDefaults.shapes()) {
+                            Icon(
+                                painter = painterResource(EverfoldIcons.Menu),
+                                contentDescription = stringResource(CoreUiR.string.common_open_menu),
+                            )
+                        }
                     }
                 },
                 title = { Text(stringResource(R.string.nodes_title)) },

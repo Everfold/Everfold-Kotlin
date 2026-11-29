@@ -55,7 +55,7 @@ import com.everfold.core.ui.R as CoreUiR
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun SettingsScreen(
-    onOpenDrawer: () -> Unit,
+    onOpenDrawer: (() -> Unit)?,
     onOpenSection: (SettingsSection) -> Unit,
     modifier: Modifier = Modifier,
     viewModel: SettingsViewModel = koinViewModel(),
@@ -74,11 +74,13 @@ fun SettingsScreen(
         topBar = {
             LargeFlexibleTopAppBar(
                 navigationIcon = {
-                    IconButton(onClick = onOpenDrawer, shapes = IconButtonDefaults.shapes()) {
-                        Icon(
-                            painter = painterResource(EverfoldIcons.Menu),
-                            contentDescription = stringResource(CoreUiR.string.common_open_menu),
-                        )
+                    if (onOpenDrawer != null) {
+                        IconButton(onClick = onOpenDrawer, shapes = IconButtonDefaults.shapes()) {
+                            Icon(
+                                painter = painterResource(EverfoldIcons.Menu),
+                                contentDescription = stringResource(CoreUiR.string.common_open_menu),
+                            )
+                        }
                     }
                 },
                 title = { Text(stringResource(R.string.settings_title)) },

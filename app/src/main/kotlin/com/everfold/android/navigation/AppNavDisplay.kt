@@ -48,7 +48,7 @@ internal fun AppNavDisplay(
     onOpenSessionMenu: (AgentSessionSummary) -> Unit,
     onOpenNodes: () -> Unit,
     onDismissIme: () -> Unit,
-    onOpenDrawer: () -> Unit,
+    onOpenDrawer: (() -> Unit)?,
 ) {
     val animationSpeed = LocalAnimationSpeed.current
     val popBack: () -> Unit = {
@@ -113,7 +113,7 @@ internal fun AppNavDisplay(
 
 private fun EntryProviderScope<NavKey>.settingsEntries(
     backStack: NavBackStack<NavKey>,
-    onOpenDrawer: () -> Unit,
+    onOpenDrawer: (() -> Unit)?,
     onDismissIme: () -> Unit,
     onBack: () -> Unit,
 ) {

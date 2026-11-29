@@ -36,7 +36,7 @@ import com.everfold.core.ui.R as CoreUiR
 @Composable
 internal fun SessionDetailTopBar(
     state: SessionDetailUiState,
-    onOpenDrawer: () -> Unit,
+    onOpenDrawer: (() -> Unit)?,
     onContextClick: () -> Unit,
     onNewSession: () -> Unit,
     onOpenMenu: (AgentSessionSummary) -> Unit,
@@ -45,11 +45,13 @@ internal fun SessionDetailTopBar(
     val detail = state.detail
     TopAppBar(
         navigationIcon = {
-            IconButton(onClick = onOpenDrawer, shapes = IconButtonDefaults.shapes()) {
-                Icon(
-                    painter = painterResource(EverfoldIcons.Menu),
-                    contentDescription = stringResource(CoreUiR.string.common_open_menu),
-                )
+            if (onOpenDrawer != null) {
+                IconButton(onClick = onOpenDrawer, shapes = IconButtonDefaults.shapes()) {
+                    Icon(
+                        painter = painterResource(EverfoldIcons.Menu),
+                        contentDescription = stringResource(CoreUiR.string.common_open_menu),
+                    )
+                }
             }
         },
         title = {

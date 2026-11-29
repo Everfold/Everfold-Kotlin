@@ -4,6 +4,7 @@ import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -11,6 +12,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
@@ -23,6 +25,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalDrawerSheet
 import androidx.compose.material3.NavigationDrawerItem
 import androidx.compose.material3.NavigationDrawerItemDefaults
+import androidx.compose.material3.PermanentDrawerSheet
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -42,6 +45,8 @@ import com.everfold.core.model.LoopState
 import kotlinx.collections.immutable.ImmutableList
 import com.everfold.core.ui.R as CoreUiR
 
+private const val PERMANENT_DRAWER_WIDTH_DP = 300
+
 @Composable
 internal fun EverfoldDrawerSheet(
     sessions: ImmutableList<AgentSessionSummary>,
@@ -58,35 +63,79 @@ internal fun EverfoldDrawerSheet(
     onOpenNodes: () -> Unit,
     onOpenSettings: () -> Unit,
     modifier: Modifier = Modifier,
+    isPermanent: Boolean = false,
 ) {
-    ModalDrawerSheet(
-        modifier = modifier,
-        drawerContainerColor = MaterialTheme.colorScheme.surfaceContainerLow,
-    ) {
-        Spacer(modifier = Modifier.height(12.dp))
-        DrawerTopActionRow(
-            isNewSessionSelected = isNewSessionSelected,
-            onOpenSearch = onOpenSearch,
-            onNewSession = onNewSession,
-        )
-        Spacer(modifier = Modifier.height(8.dp))
-        DrawerSessionsList(
+    val content: @Composable ColumnScope.() -> Unit = {
+        EverfoldDrawerBody(
             sessions = sessions,
+            isNewSessionSelected = isNewSessionSelected,
             activeSessionId = activeSessionId,
             isArchivedSelected = isArchivedSelected,
+            isNodesSelected = isNodesSelected,
+            isSettingsSelected = isSettingsSelected,
+            onOpenSearch = onOpenSearch,
+            onNewSession = onNewSession,
             onSelectSession = onSelectSession,
             onSessionLongClick = onSessionLongClick,
             onOpenArchive = onOpenArchive,
-            modifier = Modifier.weight(1f).fillMaxWidth(),
-        )
-        Spacer(modifier = Modifier.height(8.dp))
-        DrawerBottomDestinations(
-            isNodesSelected = isNodesSelected,
-            isSettingsSelected = isSettingsSelected,
             onOpenNodes = onOpenNodes,
             onOpenSettings = onOpenSettings,
         )
     }
+    if (isPermanent) {
+        PermanentDrawerSheet(
+            modifier = modifier.width(PERMANENT_DRAWER_WIDTH_DP.dp),
+            drawerContainerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+            content = content,
+        )
+    } else {
+        ModalDrawerSheet(
+            modifier = modifier,
+            drawerContainerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+            content = content,
+        )
+    }
+}
+
+@Composable
+private fun ColumnScope.EverfoldDrawerBody(
+    sessions: ImmutableList<AgentSessionSummary>,
+    isNewSessionSelected: Boolean,
+    activeSessionId: String?,
+    isArchivedSelected: Boolean,
+    isNodesSelected: Boolean,
+    isSettingsSelected: Boolean,
+    onOpenSearch: () -> Unit,
+    onNewSession: () -> Unit,
+    onSelectSession: (String) -> Unit,
+    onSessionLongClick: (AgentSessionSummary) -> Unit,
+    onOpenArchive: () -> Unit,
+    onOpenNodes: () -> Unit,
+    onOpenSettings: () -> Unit,
+) {
+    Spacer(modifier = Modifier.height(12.dp))
+    DrawerTopActionRow(
+        isNewSessionSelected = isNewSessionSelected,
+        onOpenSearch = onOpenSearch,
+        onNewSession = onNewSession,
+    )
+    Spacer(modifier = Modifier.height(8.dp))
+    DrawerSessionsList(
+        sessions = sessions,
+        activeSessionId = activeSessionId,
+        isArchivedSelected = isArchivedSelected,
+        onSelectSession = onSelectSession,
+        onSessionLongClick = onSessionLongClick,
+        onOpenArchive = onOpenArchive,
+        modifier = Modifier.weight(1f).fillMaxWidth(),
+    )
+    Spacer(modifier = Modifier.height(8.dp))
+    DrawerBottomDestinations(
+        isNodesSelected = isNodesSelected,
+        isSettingsSelected = isSettingsSelected,
+        onOpenNodes = onOpenNodes,
+        onOpenSettings = onOpenSettings,
+    )
 }
 
 @Composable
