@@ -11,7 +11,6 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
@@ -29,6 +28,7 @@ import com.everfold.core.designsystem.theme.parseHexColorOrNull
 import com.everfold.core.designsystem.theme.rememberMonetSwatchPalette
 import com.everfold.core.model.ThemeColorSpec
 import com.everfold.core.model.ThemePaletteStyle
+import com.everfold.core.ui.component.SyncedOutlinedTextField
 import com.everfold.feature.settings.R
 import java.util.Locale
 import kotlin.math.roundToInt
@@ -77,12 +77,10 @@ internal fun CustomColorBottomSheet(
                 horizontalArrangement = Arrangement.spacedBy(14.dp),
             ) {
                 MonetTriToneDisc(palette = palette, selected = true)
-                OutlinedTextField(
+                SyncedOutlinedTextField(
                     value = hex,
                     onValueChange = onHexChange,
                     label = { Text(stringResource(R.string.appearance_custom_hex_label)) },
-                    singleLine = true,
-                    shape = MaterialTheme.shapes.medium,
                     isError = parseHexColorOrNull(hex) == null,
                     modifier = Modifier.weight(1f),
                 )

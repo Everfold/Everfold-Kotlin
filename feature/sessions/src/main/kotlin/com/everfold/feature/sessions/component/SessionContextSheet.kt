@@ -31,7 +31,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -52,6 +51,7 @@ import com.everfold.core.model.NodeDescriptor
 import com.everfold.core.model.NodeStatus
 import com.everfold.core.model.SessionRuntimeContext
 import com.everfold.core.model.WorkspaceDescriptor
+import com.everfold.core.ui.component.SyncedOutlinedTextField
 import com.everfold.feature.sessions.R
 import com.everfold.feature.sessions.nodeMatchesQuery
 import com.everfold.feature.sessions.visibleWorkspacesForNode
@@ -184,10 +184,9 @@ private fun ContextSearchField(
     query: String,
     onQueryChange: (String) -> Unit,
 ) {
-    OutlinedTextField(
+    SyncedOutlinedTextField(
         value = query,
         onValueChange = onQueryChange,
-        singleLine = true,
         placeholder = { Text(stringResource(R.string.session_context_search_hint)) },
         leadingIcon = { Icon(imageVector = Icons.Rounded.Search, contentDescription = null) },
         trailingIcon = {
@@ -197,7 +196,6 @@ private fun ContextSearchField(
                 }
             }
         },
-        shape = MaterialTheme.shapes.medium,
         modifier = Modifier.fillMaxWidth(),
     )
 }

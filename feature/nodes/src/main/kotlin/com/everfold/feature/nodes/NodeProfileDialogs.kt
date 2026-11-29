@@ -6,6 +6,8 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.StickyNote2
 import androidx.compose.material.icons.rounded.DeleteOutline
@@ -21,10 +23,6 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -38,6 +36,7 @@ import com.everfold.core.model.ConnectionProfile
 import com.everfold.core.ui.connection.summaryLine
 
 private const val DELETE_CONTAINER_ALPHA = 0.45f
+private const val NOTE_DIALOG_MAX_LINES = 3
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -136,22 +135,21 @@ internal fun EditNodeNoteDialog(
     onDismiss: () -> Unit,
     onConfirm: (String) -> Unit,
 ) {
-    var note by remember(profile.id, profile.note) { mutableStateOf(profile.note) }
+    val noteState = rememberTextFieldState(initialText = profile.note)
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.nodes_note_dialog_title, profile.name)) },
         text = {
             OutlinedTextField(
-                value = note,
-                onValueChange = { note = it },
+                state = noteState,
                 label = { Text(stringResource(R.string.nodes_note_dialog_hint)) },
-                maxLines = 3,
+                lineLimits = TextFieldLineLimits.MultiLine(maxHeightInLines = NOTE_DIALOG_MAX_LINES),
                 shape = MaterialTheme.shapes.medium,
                 modifier = Modifier.fillMaxWidth(),
             )
         },
         confirmButton = {
-            TextButton(onClick = { onConfirm(note) }, shapes = ButtonDefaults.shapes()) {
+            TextButton(onClick = { onConfirm(noteState.text.toString()) }, shapes = ButtonDefaults.shapes()) {
                 Text(stringResource(R.string.nodes_dialog_save))
             }
         },

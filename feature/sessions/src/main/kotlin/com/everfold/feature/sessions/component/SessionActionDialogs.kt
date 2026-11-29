@@ -6,8 +6,10 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.KeyboardActionHandler
+import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Archive
 import androidx.compose.material.icons.rounded.DeleteOutline
@@ -26,10 +28,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
@@ -165,9 +164,10 @@ fun RenameSessionDialog(
     onConfirm: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    var title by remember(currentTitle) { mutableStateOf(currentTitle) }
+    val titleState = rememberTextFieldState(initialText = currentTitle)
     val focusRequester = remember { FocusRequester() }
-    val canConfirm = title.trim().isNotEmpty()
+    val trimmedTitle = titleState.text.toString().trim()
+    val canConfirm = trimmedTitle.isNotEmpty()
 
     LaunchedEffect(Unit) {
         focusRequester.requestFocus()
@@ -179,13 +179,12 @@ fun RenameSessionDialog(
         title = { Text(stringResource(R.string.session_rename_dialog_title)) },
         text = {
             OutlinedTextField(
-                value = title,
-                onValueChange = { title = it },
+                state = titleState,
                 label = { Text(stringResource(R.string.session_rename_dialog_hint)) },
-                singleLine = true,
+                lineLimits = TextFieldLineLimits.SingleLine,
                 shape = MaterialTheme.shapes.medium,
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
-                keyboardActions = KeyboardActions(onDone = { if (canConfirm) onConfirm(title.trim()) }),
+                onKeyboardAction = KeyboardActionHandler { if (canConfirm) onConfirm(trimmedTitle) },
                 modifier = Modifier.fillMaxWidth().focusRequester(focusRequester),
             )
         },
@@ -193,7 +192,7 @@ fun RenameSessionDialog(
             TextButton(
                 enabled = canConfirm,
                 shapes = ButtonDefaults.shapes(),
-                onClick = { onConfirm(title.trim()) },
+                onClick = { onConfirm(trimmedTitle) },
             ) {
                 Text(stringResource(R.string.session_rename_dialog_save))
             }

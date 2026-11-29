@@ -16,7 +16,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedSecureTextField
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -35,6 +34,7 @@ import com.everfold.core.model.NatsAuthType
 import com.everfold.core.model.RemoteTransportConfig
 import com.everfold.core.model.ZenohAuthType
 import com.everfold.core.ui.R
+import com.everfold.core.ui.component.SyncedOutlinedTextField
 import kotlinx.coroutines.flow.distinctUntilChanged
 
 @Composable
@@ -134,13 +134,11 @@ private fun UserPasswordFields(
     onPasswordChange: (String) -> Unit,
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        OutlinedTextField(
+        SyncedOutlinedTextField(
             value = username,
             onValueChange = onUsernameChange,
             label = { Text(stringResource(R.string.conn_username_label)) },
             enabled = enabled,
-            singleLine = true,
-            shape = MaterialTheme.shapes.medium,
             modifier = Modifier.fillMaxWidth(),
         )
         SecretTextField(

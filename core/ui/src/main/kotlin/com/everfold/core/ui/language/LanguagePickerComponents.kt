@@ -23,7 +23,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -40,6 +39,7 @@ import com.everfold.core.designsystem.component.EverfoldGroupedItem
 import com.everfold.core.designsystem.component.EverfoldGroupedList
 import com.everfold.core.model.AppLanguage
 import com.everfold.core.ui.R
+import com.everfold.core.ui.component.SyncedOutlinedTextField
 
 private const val DEFAULT_LANGUAGE_SEARCH_THRESHOLD = 6
 
@@ -268,7 +268,7 @@ private fun LanguageSearchField(
     query: String,
     onQueryChange: (String) -> Unit,
 ) {
-    OutlinedTextField(
+    SyncedOutlinedTextField(
         value = query,
         onValueChange = onQueryChange,
         placeholder = { Text(stringResource(R.string.language_search_hint)) },
@@ -280,8 +280,6 @@ private fun LanguageSearchField(
                 }
             }
         },
-        singleLine = true,
-        shape = MaterialTheme.shapes.medium,
         modifier = Modifier.fillMaxWidth(),
     )
 }

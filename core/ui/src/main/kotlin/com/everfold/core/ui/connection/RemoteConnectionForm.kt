@@ -8,9 +8,10 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.InputTransformation
+import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -27,9 +28,18 @@ import com.everfold.core.model.ZenohAccessMode
 import com.everfold.core.model.ZenohAuthType
 import com.everfold.core.model.ZenohProtocol
 import com.everfold.core.ui.R
+import com.everfold.core.ui.component.SyncedOutlinedTextField
 
 private const val HOST_WEIGHT = 2f
 private const val PORT_WEIGHT = 1f
+private const val NOTE_MAX_LINES = 2
+private val DigitOnlyInputTransformation =
+    InputTransformation {
+        val digits = asCharSequence().filter { it.isDigit() }
+        if (digits.length != length) {
+            replace(0, length, digits)
+        }
+    }
 
 @Composable
 fun RemoteConnectionForm(
@@ -118,23 +128,20 @@ private fun ProfileMetaFields(
     onNoteChange: (String) -> Unit,
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        OutlinedTextField(
+        SyncedOutlinedTextField(
             value = name,
             onValueChange = onNameChange,
             label = { Text(stringResource(R.string.conn_profile_name_label)) },
             placeholder = { Text(stringResource(R.string.conn_profile_name_hint)) },
             enabled = enabled,
-            singleLine = true,
-            shape = MaterialTheme.shapes.medium,
             modifier = Modifier.fillMaxWidth(),
         )
-        OutlinedTextField(
+        SyncedOutlinedTextField(
             value = note,
             onValueChange = onNoteChange,
             label = { Text(stringResource(R.string.conn_profile_note_label)) },
             enabled = enabled,
-            maxLines = 2,
-            shape = MaterialTheme.shapes.medium,
+            lineLimits = TextFieldLineLimits.MultiLine(maxHeightInLines = NOTE_MAX_LINES),
             modifier = Modifier.fillMaxWidth(),
         )
     }
@@ -291,7 +298,7 @@ private fun HostPortRow(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        OutlinedTextField(
+        SyncedOutlinedTextField(
             value = host,
             onValueChange = onHostChange,
             label = {
@@ -303,18 +310,15 @@ private fun HostPortRow(
             },
             placeholder = { Text(stringResource(R.string.conn_host_hint)) },
             enabled = enabled,
-            singleLine = true,
-            shape = MaterialTheme.shapes.medium,
             modifier = Modifier.weight(HOST_WEIGHT),
         )
-        OutlinedTextField(
+        SyncedOutlinedTextField(
             value = port,
-            onValueChange = { value -> onPortChange(value.filter { it.isDigit() }) },
+            onValueChange = onPortChange,
             label = { Text(stringResource(R.string.conn_port_label)) },
             placeholder = { Text(portPlaceholder) },
             enabled = enabled,
-            singleLine = true,
-            shape = MaterialTheme.shapes.medium,
+            inputTransformation = DigitOnlyInputTransformation,
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
             modifier = Modifier.weight(PORT_WEIGHT),
         )
