@@ -1,10 +1,9 @@
 package com.everfold.core.ui.language
 
-import android.content.Context
 import android.content.res.Resources
 import androidx.annotation.StringRes
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import com.everfold.core.model.AppLanguage
 import com.everfold.core.ui.R
@@ -33,12 +32,12 @@ fun AppLanguage.localizedLabelRes(): Int =
 @Composable
 fun AppLanguage.summaryLabel(): String =
     if (this == AppLanguage.SYSTEM) {
-        stringResource(R.string.language_summary_system, resolveSystemLanguageLabel(LocalContext.current))
+        stringResource(R.string.language_summary_system, resolveSystemLanguageLabel(LocalResources.current))
     } else {
         stringResource(nativeLabelRes())
     }
 
-fun resolveSystemLanguageLabel(context: Context): String {
+fun resolveSystemLanguageLabel(resources: Resources): String {
     val systemLocale =
         Resources
             .getSystem()
@@ -48,9 +47,9 @@ fun resolveSystemLanguageLabel(context: Context): String {
         systemLocale.language == "zh" &&
             (systemLocale.script == "Hant" || systemLocale.country in TRADITIONAL_CHINESE_REGIONS)
     return when {
-        isTraditionalChinese -> context.getString(R.string.language_native_zh_hant)
-        systemLocale.language == "zh" -> context.getString(R.string.language_native_zh_hans)
-        systemLocale.language == "en" -> context.getString(R.string.language_native_en)
+        isTraditionalChinese -> resources.getString(R.string.language_native_zh_hant)
+        systemLocale.language == "zh" -> resources.getString(R.string.language_native_zh_hans)
+        systemLocale.language == "en" -> resources.getString(R.string.language_native_en)
         else -> systemLocale.getDisplayName(systemLocale)
     }
 }

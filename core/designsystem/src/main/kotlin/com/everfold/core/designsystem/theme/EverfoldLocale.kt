@@ -59,17 +59,12 @@ internal fun ProvideAppLocale(
         LaunchedEffect(language) {
             applySystemAppLanguage(baseContext, language)
         }
-        val primaryTag = baseConfig.locales[0]?.toLanguageTag()
-        if (language == AppLanguage.SYSTEM || AppLanguage.fromLanguageTag(primaryTag) == language) {
-            content()
-            return
-        }
     }
 
-    val (targetContext, targetConfig, targetResources) =
+    val (targetConfig, targetResources) =
         remember(language, baseContext, baseConfig, baseResources) {
-            if (language == AppLanguage.SYSTEM) {
-                Triple(baseContext, baseConfig, baseResources)
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU || language == AppLanguage.SYSTEM) {
+                baseConfig to baseResources
             } else {
                 val locale = Locale.forLanguageTag(language.languageTag)
                 val config =
@@ -77,14 +72,13 @@ internal fun ProvideAppLocale(
                         setLocale(locale)
                         setLayoutDirection(locale)
                     }
-                val localizedContext = baseContext.createConfigurationContext(config)
-                Triple(localizedContext, config, localizedContext.resources)
+                val localizedResources = baseContext.createConfigurationContext(config).resources
+                config to localizedResources
             }
         }
 
     CompositionLocalProvider(
         LocalConfiguration provides targetConfig,
-        LocalContext provides targetContext,
         LocalResources provides targetResources,
         content = content,
     )
