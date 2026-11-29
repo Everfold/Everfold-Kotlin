@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.MaterialShapes
@@ -63,12 +64,12 @@ import org.koin.compose.viewmodel.koinViewModel
 private const val SESSION_BODY_INITIAL_SCALE = 0.96f
 
 private class ScreenActions(
+    val draftState: TextFieldState,
     val onOpenDrawer: (() -> Unit)?,
     val onNewSession: () -> Unit,
     val onOpenSessionMenu: (AgentSessionSummary) -> Unit,
     val onOpenNodes: () -> Unit,
     val onRestore: () -> Unit,
-    val onDraftChange: (String) -> Unit,
     val onAddAttachments: (List<SessionAttachment>) -> Unit,
     val onRemoveAttachment: (String) -> Unit,
     val onSend: () -> Unit,
@@ -94,12 +95,12 @@ fun SessionDetailScreen(
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val actions =
         ScreenActions(
+            draftState = viewModel.draftState,
             onOpenDrawer = onOpenDrawer,
             onNewSession = onNewSession,
             onOpenSessionMenu = onOpenSessionMenu,
             onOpenNodes = onOpenNodes,
             onRestore = viewModel::restoreActiveSession,
-            onDraftChange = viewModel::updateDraft,
             onAddAttachments = viewModel::addAttachments,
             onRemoveAttachment = viewModel::removeAttachment,
             onSend = { viewModel.sendDraft(onSessionCreate) },
@@ -109,7 +110,11 @@ fun SessionDetailScreen(
             onSelectContext = viewModel::selectRuntimeContext,
             onSelectModelAndEffort = viewModel::selectModelAndEffort,
         )
-    SessionDetailScreenContent(state = state, actions = actions, modifier = modifier)
+    SessionDetailScreenContent(
+        state = state,
+        actions = actions,
+        modifier = modifier,
+    )
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -196,12 +201,11 @@ private fun SessionDetailOverlays(
 ) {
     if (showFullscreenComposer && state.detail?.summary?.isArchived != true) {
         SessionFullscreenComposerDialog(
-            draft = state.draft,
+            draftState = actions.draftState,
             attachments = state.draftAttachments,
             loopState = state.detail?.summary?.loopState ?: LoopState.IDLE,
             activeModel = state.activeModel,
             activeEffort = state.activeEffort,
-            onDraftChange = actions.onDraftChange,
             onAddAttachments = actions.onAddAttachments,
             onRemoveAttachment = actions.onRemoveAttachment,
             onOpenModelSheet = onOpenModelSheet,
@@ -248,12 +252,11 @@ private fun SessionDetailBottomBar(
         ArchivedSessionBottomBar(onRestore = actions.onRestore)
     } else {
         SessionComposerBar(
-            draft = state.draft,
+            draftState = actions.draftState,
             attachments = state.draftAttachments,
             loopState = state.detail?.summary?.loopState ?: LoopState.IDLE,
             activeModel = state.activeModel,
             activeEffort = state.activeEffort,
-            onDraftChange = actions.onDraftChange,
             onAddAttachments = actions.onAddAttachments,
             onRemoveAttachment = actions.onRemoveAttachment,
             onOpenModelSheet = { dismissIme().also { onOpenModelSheet() } },

@@ -1,5 +1,7 @@
 package com.everfold.feature.sessions
 
+import androidx.compose.foundation.text.input.TextFieldState
+import androidx.compose.foundation.text.input.clearText
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.everfold.core.gateway.AppSettingsStore
@@ -36,7 +38,7 @@ class SessionDetailViewModel(
     settingsStore: AppSettingsStore,
 ) : ViewModel() {
     private val currentSessionId = MutableStateFlow<String?>(null)
-    private val draft = MutableStateFlow("")
+    val draftState: TextFieldState = TextFieldState()
     private val draftAttachments = MutableStateFlow<ImmutableList<SessionAttachment>>(persistentListOf())
     private val selectedContext = MutableStateFlow<SessionRuntimeContext?>(null)
     private val selectedModelId = MutableStateFlow<String?>(null)
@@ -45,11 +47,6 @@ class SessionDetailViewModel(
     private val activeDetail =
         currentSessionId.flatMapLatest { id ->
             if (id == null) flowOf(null) else sessionGateway.observeSession(id)
-        }
-
-    private val draftStateFlow =
-        combine(draft, draftAttachments) { text, attachments ->
-            DraftInputState(text = text, attachments = attachments)
         }
 
     private val relayConnectionFlow =
@@ -80,7 +77,7 @@ class SessionDetailViewModel(
         combine(
             currentSessionId,
             activeDetail,
-            draftStateFlow,
+            draftAttachments,
             environmentStateFlow,
             settingsStore.preferences,
             ::buildSessionDetailUiState,
@@ -94,14 +91,10 @@ class SessionDetailViewModel(
         if (currentSessionId.value != sessionId) {
             currentSessionId.value = sessionId
             if (sessionId == null) {
-                draft.value = ""
+                draftState.clearText()
                 draftAttachments.value = persistentListOf()
             }
         }
-    }
-
-    fun updateDraft(value: String) {
-        draft.value = value
     }
 
     fun addAttachments(items: List<SessionAttachment>) {
@@ -153,11 +146,11 @@ class SessionDetailViewModel(
     fun sendDraft(onSessionCreate: (String) -> Unit) {
         val snapshot = uiState.value
         val isArchived = snapshot.detail?.summary?.isArchived == true
-        val text = draft.value.trim()
+        val text = draftState.text.toString().trim()
         val attachments = draftAttachments.value
         if (isArchived || (text.isEmpty() && attachments.isEmpty())) return
 
-        draft.value = ""
+        draftState.clearText()
         draftAttachments.value = persistentListOf()
 
         viewModelScope.launch {

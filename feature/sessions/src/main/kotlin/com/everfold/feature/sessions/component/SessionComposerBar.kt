@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.DropdownMenuGroup
 import androidx.compose.material3.DropdownMenuItem
@@ -63,12 +64,11 @@ private const val ACTION_SWAP_INITIAL_SCALE = 0.85f
 
 @Composable
 internal fun SessionComposerBar(
-    draft: String,
+    draftState: TextFieldState,
     attachments: ImmutableList<SessionAttachment>,
     loopState: LoopState,
     activeModel: ModelDescriptor?,
     activeEffort: ReasoningEffort?,
-    onDraftChange: (String) -> Unit,
     onAddAttachments: (List<SessionAttachment>) -> Unit,
     onRemoveAttachment: (String) -> Unit,
     onOpenModelSheet: () -> Unit,
@@ -89,12 +89,11 @@ internal fun SessionComposerBar(
         ) {
             SessionAttachmentStrip(attachments = attachments, onRemoveAttachment = onRemoveAttachment)
             ComposerCardSurface(
-                draft = draft,
-                hasInput = draft.isNotBlank() || attachments.isNotEmpty(),
+                draftState = draftState,
+                hasInput = draftState.text.isNotBlank() || attachments.isNotEmpty(),
                 loopState = loopState,
                 modelLabel = modelLabel,
                 launchers = launchers,
-                onDraftChange = onDraftChange,
                 onOpenModelSheet = onOpenModelSheet,
                 onOpenFullscreen = onOpenFullscreen,
                 onSend = onSend,
@@ -108,12 +107,11 @@ internal fun SessionComposerBar(
 
 @Composable
 private fun ComposerCardSurface(
-    draft: String,
+    draftState: TextFieldState,
     hasInput: Boolean,
     loopState: LoopState,
     modelLabel: String,
     launchers: AttachmentLaunchers,
-    onDraftChange: (String) -> Unit,
     onOpenModelSheet: () -> Unit,
     onOpenFullscreen: () -> Unit,
     onSend: () -> Unit,
@@ -137,9 +135,8 @@ private fun ComposerCardSurface(
             verticalArrangement = Arrangement.spacedBy(6.dp),
         ) {
             ComposerTextInputRow(
-                draft = draft,
+                draftState = draftState,
                 placeholder = stringResource(hintRes),
-                onDraftChange = onDraftChange,
                 onOpenFullscreen = onOpenFullscreen,
             )
             ComposerToolbarRow(
@@ -161,9 +158,8 @@ private fun ComposerCardSurface(
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 private fun ComposerTextInputRow(
-    draft: String,
+    draftState: TextFieldState,
     placeholder: String,
-    onDraftChange: (String) -> Unit,
     onOpenFullscreen: () -> Unit,
 ) {
     Row(
@@ -171,10 +167,9 @@ private fun ComposerTextInputRow(
         verticalAlignment = Alignment.Top,
         horizontalArrangement = Arrangement.spacedBy(4.dp),
     ) {
-        SyncedBasicTextField(
-            value = draft,
+        EverfoldBasicTextField(
+            state = draftState,
             placeholder = placeholder,
-            onValueChange = onDraftChange,
             lineLimits = TextFieldLineLimits.MultiLine(maxHeightInLines = COMPOSER_MAX_LINES),
             placeholderMaxLines = 2,
             modifier = Modifier.weight(1f).padding(top = 6.dp, bottom = 2.dp),

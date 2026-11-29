@@ -1,5 +1,8 @@
 package com.everfold.feature.sessions.search
 
+import androidx.compose.foundation.text.input.TextFieldState
+import androidx.compose.foundation.text.input.clearText
+import androidx.compose.runtime.snapshotFlow
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.everfold.core.gateway.SessionGateway
@@ -34,7 +37,8 @@ class SessionSearchViewModel(
     private val sessionGateway: SessionGateway,
     topologyGateway: TopologyGateway,
 ) : ViewModel() {
-    private val queryFlow = MutableStateFlow("")
+    val queryState: TextFieldState = TextFieldState()
+    private val queryFlow = snapshotFlow { queryState.text.toString() }
     private val filterFlow = MutableStateFlow(SessionSearchFilter())
 
     private val debouncedQuery =
@@ -86,12 +90,8 @@ class SessionSearchViewModel(
             initialValue = SessionSearchUiState(),
         )
 
-    fun updateQuery(value: String) {
-        queryFlow.value = value
-    }
-
     fun clearQuery() {
-        queryFlow.value = ""
+        queryState.clearText()
     }
 
     fun selectWorkspace(workspace: String?) {

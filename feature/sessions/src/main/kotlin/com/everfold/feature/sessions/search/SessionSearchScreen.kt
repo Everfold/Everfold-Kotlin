@@ -29,6 +29,7 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilledTonalButton
@@ -70,7 +71,7 @@ import com.everfold.core.model.AnimationSpeed
 import com.everfold.core.model.LoopState
 import com.everfold.feature.sessions.R
 import com.everfold.feature.sessions.clearFocusOnTouch
-import com.everfold.feature.sessions.component.SyncedBasicTextField
+import com.everfold.feature.sessions.component.EverfoldBasicTextField
 import org.koin.compose.viewmodel.koinViewModel
 import com.everfold.core.ui.R as CoreUiR
 
@@ -79,7 +80,6 @@ private const val SEARCH_BAR_HEIGHT_DP = 52
 private const val CLEAR_BTN_INITIAL_SCALE = 0.8f
 
 private class SearchHeaderActions(
-    val onQueryChange: (String) -> Unit,
     val onClearQuery: () -> Unit,
     val onBack: () -> Unit,
     val onSearchAction: () -> Unit,
@@ -106,7 +106,6 @@ fun SessionSearchScreen(
     val isScrolled by remember { derivedStateOf { listState.canScrollBackward } }
     val headerActions =
         SearchHeaderActions(
-            onQueryChange = viewModel::updateQuery,
             onClearQuery = viewModel::clearQuery,
             onBack = { dismissIme().also { onBack() } },
             onSearchAction = dismissIme,
@@ -124,6 +123,7 @@ fun SessionSearchScreen(
         topBar = {
             SessionSearchHeader(
                 state = state,
+                queryState = viewModel.queryState,
                 focusRequester = focusRequester,
                 isScrolled = isScrolled,
                 actions = headerActions,
@@ -148,6 +148,7 @@ fun SessionSearchScreen(
 @Composable
 private fun SessionSearchHeader(
     state: SessionSearchUiState,
+    queryState: TextFieldState,
     focusRequester: FocusRequester,
     isScrolled: Boolean,
     actions: SearchHeaderActions,
@@ -166,9 +167,8 @@ private fun SessionSearchHeader(
     Surface(modifier = Modifier.fillMaxWidth(), color = headerColor) {
         Column(modifier = Modifier.fillMaxWidth()) {
             SessionSearchTopBar(
-                query = state.query,
+                queryState = queryState,
                 focusRequester = focusRequester,
-                onQueryChange = actions.onQueryChange,
                 onClearQuery = actions.onClearQuery,
                 onBack = actions.onBack,
                 onSearchAction = actions.onSearchAction,
@@ -191,9 +191,8 @@ private fun SessionSearchHeader(
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 private fun SessionSearchTopBar(
-    query: String,
+    queryState: TextFieldState,
     focusRequester: FocusRequester,
-    onQueryChange: (String) -> Unit,
     onClearQuery: () -> Unit,
     onBack: () -> Unit,
     onSearchAction: () -> Unit,
@@ -221,10 +220,9 @@ private fun SessionSearchTopBar(
                     contentDescription = stringResource(CoreUiR.string.common_back),
                 )
             }
-            SyncedBasicTextField(
-                value = query,
+            EverfoldBasicTextField(
+                state = queryState,
                 placeholder = stringResource(R.string.session_search_hint),
-                onValueChange = onQueryChange,
                 lineLimits = TextFieldLineLimits.SingleLine,
                 placeholderMaxLines = 1,
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
@@ -232,7 +230,7 @@ private fun SessionSearchTopBar(
                 modifier = Modifier.weight(1f).padding(horizontal = 4.dp).focusRequester(focusRequester),
             )
             AnimatedVisibility(
-                visible = query.isNotEmpty(),
+                visible = queryState.text.isNotEmpty(),
                 enter = fadeIn(effectsSpec) + scaleIn(spatialSpec, initialScale = CLEAR_BTN_INITIAL_SCALE),
                 exit = fadeOut(effectsSpec) + scaleOut(spatialSpec, targetScale = CLEAR_BTN_INITIAL_SCALE),
             ) {

@@ -16,8 +16,7 @@ import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.KeyboardActionHandler
 import androidx.compose.foundation.text.input.TextFieldLineLimits
-import androidx.compose.foundation.text.input.rememberTextFieldState
-import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
+import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
@@ -27,13 +26,10 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
-import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.SolidColor
@@ -50,19 +46,17 @@ import com.everfold.core.model.ReasoningEffort
 import com.everfold.core.model.SessionAttachment
 import com.everfold.feature.sessions.R
 import kotlinx.collections.immutable.ImmutableList
-import kotlinx.coroutines.flow.distinctUntilChanged
 
 private const val PREDICTIVE_BACK_SCALE_FACTOR = 0.08f
 private const val PREDICTIVE_BACK_ALPHA_FACTOR = 0.15f
 
 @Composable
 internal fun SessionFullscreenComposerDialog(
-    draft: String,
+    draftState: TextFieldState,
     attachments: ImmutableList<SessionAttachment>,
     loopState: LoopState,
     activeModel: ModelDescriptor?,
     activeEffort: ReasoningEffort?,
-    onDraftChange: (String) -> Unit,
     onAddAttachments: (List<SessionAttachment>) -> Unit,
     onRemoveAttachment: (String) -> Unit,
     onOpenModelSheet: () -> Unit,
@@ -95,18 +89,17 @@ internal fun SessionFullscreenComposerDialog(
                     .imePadding(),
         ) {
             Surface(color = MaterialTheme.colorScheme.surfaceContainerLow) {
-                FullscreenHeaderRow(charCount = draft.length, onDismiss = onDismiss)
+                FullscreenHeaderRow(charCount = draftState.text.length, onDismiss = onDismiss)
             }
             FullscreenEditorBody(
-                draft = draft,
+                draftState = draftState,
                 placeholder = stringResource(hintRes),
-                onDraftChange = onDraftChange,
                 modifier = Modifier.weight(1f),
             )
             Surface(color = MaterialTheme.colorScheme.surfaceContainerLow) {
                 FullscreenFooter(
                     attachments = attachments,
-                    hasInput = draft.isNotBlank() || attachments.isNotEmpty(),
+                    hasInput = draftState.text.isNotBlank() || attachments.isNotEmpty(),
                     loopState = loopState,
                     modelLabel = formatModelEffortLabel(model = activeModel, effort = activeEffort),
                     launchers = launchers,
@@ -217,9 +210,8 @@ private fun FullscreenHeaderRow(
 
 @Composable
 private fun FullscreenEditorBody(
-    draft: String,
+    draftState: TextFieldState,
     placeholder: String,
-    onDraftChange: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Box(
@@ -229,42 +221,26 @@ private fun FullscreenEditorBody(
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = 20.dp, vertical = 16.dp),
     ) {
-        SyncedBasicTextField(
-            value = draft,
+        EverfoldBasicTextField(
+            state = draftState,
             placeholder = placeholder,
-            onValueChange = onDraftChange,
             lineLimits = TextFieldLineLimits.MultiLine(),
         )
     }
 }
 
 @Composable
-internal fun SyncedBasicTextField(
-    value: String,
+internal fun EverfoldBasicTextField(
+    state: TextFieldState,
     placeholder: String,
-    onValueChange: (String) -> Unit,
     lineLimits: TextFieldLineLimits,
     modifier: Modifier = Modifier,
     placeholderMaxLines: Int = Int.MAX_VALUE,
     keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
     onKeyboardAction: KeyboardActionHandler? = null,
 ) {
-    val textFieldState = rememberTextFieldState(initialText = value)
-    val latestOnValueChange by rememberUpdatedState(onValueChange)
-
-    LaunchedEffect(value) {
-        if (textFieldState.text.toString() != value) {
-            textFieldState.setTextAndPlaceCursorAtEnd(value)
-        }
-    }
-    LaunchedEffect(textFieldState) {
-        snapshotFlow { textFieldState.text.toString() }
-            .distinctUntilChanged()
-            .collect { latestOnValueChange(it) }
-    }
-
     Box(modifier = modifier.fillMaxWidth()) {
-        if (textFieldState.text.isEmpty()) {
+        if (state.text.isEmpty()) {
             Text(
                 text = placeholder,
                 style = MaterialTheme.typography.bodyLarge,
@@ -274,7 +250,7 @@ internal fun SyncedBasicTextField(
             )
         }
         BasicTextField(
-            state = textFieldState,
+            state = state,
             textStyle = MaterialTheme.typography.bodyLarge.copy(color = MaterialTheme.colorScheme.onSurface),
             cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
             keyboardOptions = keyboardOptions,

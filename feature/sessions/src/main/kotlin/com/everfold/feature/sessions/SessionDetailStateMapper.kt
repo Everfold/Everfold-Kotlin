@@ -18,7 +18,6 @@ import kotlinx.collections.immutable.toImmutableList
 data class SessionDetailUiState(
     val sessionId: String? = null,
     val detail: AgentSessionDetail? = null,
-    val draft: String = "",
     val draftAttachments: ImmutableList<SessionAttachment> = persistentListOf(),
     val availableNodes: ImmutableList<NodeDescriptor> = persistentListOf(),
     val availableModels: ImmutableList<ModelDescriptor> = persistentListOf(),
@@ -30,11 +29,6 @@ data class SessionDetailUiState(
     val autoCollapseLongMessages: Boolean = true,
     val expandRunningActionTraces: Boolean = true,
     val expandCompletedActionTraces: Boolean = false,
-)
-
-internal data class DraftInputState(
-    val text: String = "",
-    val attachments: ImmutableList<SessionAttachment> = persistentListOf(),
 )
 
 internal data class EnvironmentSelectionState(
@@ -49,7 +43,7 @@ internal data class EnvironmentSelectionState(
 internal fun buildSessionDetailUiState(
     sessionId: String?,
     detail: AgentSessionDetail?,
-    draftState: DraftInputState,
+    draftAttachments: ImmutableList<SessionAttachment>,
     env: EnvironmentSelectionState,
     prefs: AppPreferences,
 ): SessionDetailUiState {
@@ -70,8 +64,7 @@ internal fun buildSessionDetailUiState(
     return SessionDetailUiState(
         sessionId = sessionId,
         detail = detail,
-        draft = draftState.text,
-        draftAttachments = draftState.attachments,
+        draftAttachments = draftAttachments,
         availableNodes = env.nodes,
         availableModels = env.models.toImmutableList(),
         hasConnectedRelay = env.hasConnectedRelay,
