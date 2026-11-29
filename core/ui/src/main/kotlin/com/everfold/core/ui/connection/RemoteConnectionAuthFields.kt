@@ -39,7 +39,7 @@ internal fun NatsAuthFields(
 ) {
     when (config.authType) {
         NatsAuthType.NONE -> {
-            Unit
+            return
         }
 
         NatsAuthType.TOKEN -> {
@@ -83,7 +83,7 @@ internal fun ZenohAuthFields(
 ) {
     when (config.authType) {
         ZenohAuthType.NONE -> {
-            Unit
+            return
         }
 
         ZenohAuthType.USER_PASSWORD -> {
