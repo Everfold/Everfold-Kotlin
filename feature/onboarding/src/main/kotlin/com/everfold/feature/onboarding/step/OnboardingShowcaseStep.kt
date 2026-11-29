@@ -133,7 +133,7 @@ private fun ShowcasePageIndicators(currentPage: Int) {
                         if (selected) {
                             MaterialTheme.colorScheme.primary
                         } else {
-                            MaterialTheme.colorScheme.surfaceVariant
+                            MaterialTheme.colorScheme.surfaceContainerHighest
                         },
                     animationSpec = colorSpec,
                     label = "showcase_dot_color",
