@@ -1,5 +1,6 @@
 package com.everfold.feature.settings
 
+import androidx.annotation.DrawableRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -11,14 +12,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
-import androidx.compose.material.icons.rounded.ChatBubbleOutline
-import androidx.compose.material.icons.rounded.Info
-import androidx.compose.material.icons.rounded.Language
-import androidx.compose.material.icons.rounded.Menu
-import androidx.compose.material.icons.rounded.Palette
-import androidx.compose.material.icons.rounded.Security
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
@@ -37,9 +30,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
@@ -48,6 +41,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.everfold.core.designsystem.component.EverfoldGroupedItem
 import com.everfold.core.designsystem.component.EverfoldGroupedList
 import com.everfold.core.designsystem.component.EverfoldSectionHeader
+import com.everfold.core.designsystem.icon.EverfoldIcons
 import com.everfold.core.model.AppPreferences
 import com.everfold.core.model.ThemeColorMode
 import com.everfold.core.ui.appearance.labelRes
@@ -82,7 +76,7 @@ fun SettingsScreen(
                 navigationIcon = {
                     IconButton(onClick = onOpenDrawer, shapes = IconButtonDefaults.shapes()) {
                         Icon(
-                            imageVector = Icons.Rounded.Menu,
+                            painter = painterResource(EverfoldIcons.Menu),
                             contentDescription = stringResource(CoreUiR.string.common_open_menu),
                         )
                     }
@@ -126,7 +120,7 @@ private fun SettingsHubList(
                     onClick = { onOpenSection(SettingsSection.SESSIONS) },
                 ) {
                     SettingsEntryRow(
-                        icon = Icons.Rounded.ChatBubbleOutline,
+                        iconRes = EverfoldIcons.ChatBubbleOutline,
                         title = stringResource(R.string.settings_entry_sessions_title),
                         subtitle = sessionsSummary(prefs),
                     )
@@ -142,7 +136,7 @@ private fun SettingsHubList(
                     onClick = { onOpenSection(SettingsSection.PERMISSIONS) },
                 ) {
                     SettingsEntryRow(
-                        icon = Icons.Rounded.Security,
+                        iconRes = EverfoldIcons.Security,
                         title = stringResource(R.string.settings_entry_permissions_title),
                         subtitle = permissionsSummary(permissionStatus),
                     )
@@ -158,7 +152,7 @@ private fun SettingsHubList(
                     onClick = { onOpenSection(SettingsSection.ABOUT) },
                 ) {
                     SettingsEntryRow(
-                        icon = Icons.Rounded.Info,
+                        iconRes = EverfoldIcons.Info,
                         title = stringResource(R.string.settings_about_title),
                         subtitle = stringResource(R.string.settings_about_entry_subtitle, versionName),
                     )
@@ -187,7 +181,7 @@ private fun AppearanceInterfaceHubGroup(
             onClick = { onOpenSection(SettingsSection.APPEARANCE) },
         ) {
             SettingsEntryRow(
-                icon = Icons.Rounded.Palette,
+                iconRes = EverfoldIcons.Palette,
                 title = stringResource(R.string.settings_entry_appearance_title),
                 subtitle =
                     stringResource(
@@ -203,7 +197,7 @@ private fun AppearanceInterfaceHubGroup(
             onClick = { onOpenSection(SettingsSection.LANGUAGE) },
         ) {
             SettingsEntryRow(
-                icon = Icons.Rounded.Language,
+                iconRes = EverfoldIcons.Language,
                 title = stringResource(R.string.settings_entry_language_title),
                 subtitle = prefs.language.summaryLabel(),
             )
@@ -213,7 +207,7 @@ private fun AppearanceInterfaceHubGroup(
 
 @Composable
 private fun SettingsEntryRow(
-    icon: ImageVector,
+    @DrawableRes iconRes: Int,
     title: String,
     subtitle: String,
 ) {
@@ -230,7 +224,7 @@ private fun SettingsEntryRow(
         ) {
             Box(contentAlignment = Alignment.Center) {
                 Icon(
-                    imageVector = icon,
+                    painter = painterResource(iconRes),
                     contentDescription = null,
                     modifier = Modifier.size(20.dp),
                 )
@@ -248,7 +242,7 @@ private fun SettingsEntryRow(
             )
         }
         Icon(
-            imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowRight,
+            painter = painterResource(EverfoldIcons.KeyboardArrowRight),
             contentDescription = null,
             tint = MaterialTheme.colorScheme.onSurfaceVariant,
         )

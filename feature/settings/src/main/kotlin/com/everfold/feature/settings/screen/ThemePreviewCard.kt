@@ -13,9 +13,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.Send
-import androidx.compose.material.icons.rounded.Terminal
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -25,10 +22,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.everfold.core.designsystem.component.EverfoldStatusPill
+import com.everfold.core.designsystem.icon.EverfoldIcons
 import com.everfold.feature.settings.R
 
 private const val CARD_CORNER_DP = 24
@@ -149,7 +148,7 @@ private fun PreviewAgentReply(scheme: ColorScheme) {
                     horizontalArrangement = Arrangement.spacedBy(4.dp),
                 ) {
                     Icon(
-                        imageVector = Icons.Rounded.Terminal,
+                        painter = painterResource(EverfoldIcons.Terminal),
                         contentDescription = null,
                         modifier = Modifier.size(12.dp),
                     )
@@ -191,7 +190,7 @@ private fun PreviewComposerBar(scheme: ColorScheme) {
             ) {
                 Box(contentAlignment = Alignment.Center) {
                     Icon(
-                        imageVector = Icons.AutoMirrored.Rounded.Send,
+                        painter = painterResource(EverfoldIcons.Send),
                         contentDescription = null,
                         modifier = Modifier.size(13.dp),
                     )

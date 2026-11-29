@@ -11,8 +11,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -36,9 +34,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.everfold.core.designsystem.icon.EverfoldIcons
 import com.everfold.core.model.RemoteTransportConfig
 import com.everfold.core.ui.connection.RemoteConnectionForm
 import com.everfold.core.ui.connection.labelRes
@@ -143,7 +143,7 @@ private fun NodeEditorTopBar(
         navigationIcon = {
             IconButton(onClick = onBack, enabled = !isConnecting, shapes = IconButtonDefaults.shapes()) {
                 Icon(
-                    imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
+                    painter = painterResource(EverfoldIcons.ArrowBack),
                     contentDescription = stringResource(CoreUiR.string.common_back),
                 )
             }

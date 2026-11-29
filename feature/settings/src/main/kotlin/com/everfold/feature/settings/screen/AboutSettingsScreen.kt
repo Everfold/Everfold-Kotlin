@@ -1,5 +1,6 @@
 package com.everfold.feature.settings.screen
 
+import androidx.annotation.DrawableRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -11,11 +12,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.OpenInNew
-import androidx.compose.material.icons.rounded.Gavel
-import androidx.compose.material.icons.rounded.Info
-import androidx.compose.material.icons.rounded.Link
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialShapes
@@ -26,13 +22,14 @@ import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.everfold.core.designsystem.component.EverfoldGroupedItem
 import com.everfold.core.designsystem.component.EverfoldGroupedList
 import com.everfold.core.designsystem.component.EverfoldLogo
+import com.everfold.core.designsystem.icon.EverfoldIcons
 import com.everfold.core.model.AppInfo
 import com.everfold.feature.settings.R
 import com.everfold.feature.settings.SettingsViewModel
@@ -107,7 +104,7 @@ private fun AboutLinksGroup(
     EverfoldGroupedList {
         EverfoldGroupedItem(index = 0, count = itemCount) {
             AboutInfoRow(
-                icon = Icons.Rounded.Info,
+                iconRes = EverfoldIcons.Info,
                 title = stringResource(R.string.about_version_label),
                 subtitle =
                     stringResource(
@@ -119,18 +116,18 @@ private fun AboutLinksGroup(
         }
         EverfoldGroupedItem(index = 1, count = itemCount, onClick = onOpenRepo) {
             AboutInfoRow(
-                icon = Icons.Rounded.Link,
+                iconRes = EverfoldIcons.Link,
                 title = stringResource(R.string.about_repo_label),
                 subtitle = appInfo.repositoryUrl,
-                trailingIcon = Icons.AutoMirrored.Rounded.OpenInNew,
+                trailingIconRes = EverfoldIcons.OpenInNew,
             )
         }
         EverfoldGroupedItem(index = 2, count = itemCount, onClick = onOpenLicense) {
             AboutInfoRow(
-                icon = Icons.Rounded.Gavel,
+                iconRes = EverfoldIcons.Gavel,
                 title = stringResource(R.string.about_license_label),
                 subtitle = stringResource(R.string.about_license_value, appInfo.licenseName),
-                trailingIcon = Icons.AutoMirrored.Rounded.OpenInNew,
+                trailingIconRes = EverfoldIcons.OpenInNew,
             )
         }
     }
@@ -138,10 +135,10 @@ private fun AboutLinksGroup(
 
 @Composable
 private fun AboutInfoRow(
-    icon: ImageVector,
+    @DrawableRes iconRes: Int,
     title: String,
     subtitle: String,
-    trailingIcon: ImageVector? = null,
+    @DrawableRes trailingIconRes: Int? = null,
 ) {
     Row(
         modifier = Modifier.fillMaxWidth().padding(16.dp),
@@ -156,7 +153,7 @@ private fun AboutInfoRow(
         ) {
             Box(contentAlignment = Alignment.Center) {
                 Icon(
-                    imageVector = icon,
+                    painter = painterResource(iconRes),
                     contentDescription = null,
                     modifier = Modifier.size(18.dp),
                 )
@@ -173,9 +170,9 @@ private fun AboutInfoRow(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
-        if (trailingIcon != null) {
+        if (trailingIconRes != null) {
             Icon(
-                imageVector = trailingIcon,
+                painter = painterResource(trailingIconRes),
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
             )

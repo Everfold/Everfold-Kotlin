@@ -6,12 +6,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
-import androidx.compose.material.icons.rounded.AddComment
-import androidx.compose.material.icons.rounded.KeyboardArrowDown
-import androidx.compose.material.icons.rounded.Menu
-import androidx.compose.material.icons.rounded.MoreVert
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
@@ -25,10 +19,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.everfold.core.designsystem.component.EverfoldStatusPill
+import com.everfold.core.designsystem.icon.EverfoldIcons
 import com.everfold.core.model.AgentSessionSummary
 import com.everfold.core.model.LoopState
 import com.everfold.feature.sessions.R
@@ -51,7 +47,7 @@ internal fun SessionDetailTopBar(
         navigationIcon = {
             IconButton(onClick = onOpenDrawer, shapes = IconButtonDefaults.shapes()) {
                 Icon(
-                    imageVector = Icons.Rounded.Menu,
+                    painter = painterResource(EverfoldIcons.Menu),
                     contentDescription = stringResource(CoreUiR.string.common_open_menu),
                 )
             }
@@ -113,12 +109,14 @@ private fun SessionTopBarTitleBlock(
                 )
                 if (!isDisconnectedNew) {
                     Icon(
-                        imageVector =
-                            if (detail == null) {
-                                Icons.Rounded.KeyboardArrowDown
-                            } else {
-                                Icons.AutoMirrored.Rounded.KeyboardArrowRight
-                            },
+                        painter =
+                            painterResource(
+                                if (detail == null) {
+                                    EverfoldIcons.KeyboardArrowDown
+                                } else {
+                                    EverfoldIcons.KeyboardArrowRight
+                                },
+                            ),
                         contentDescription = null,
                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.size(14.dp),
@@ -146,14 +144,14 @@ private fun RowScope.SessionTopBarActions(
         SessionLoopStatusPill(loopState = summary.loopState)
         IconButton(onClick = onNewSession, shapes = IconButtonDefaults.shapes()) {
             Icon(
-                imageVector = Icons.Rounded.AddComment,
+                painter = painterResource(EverfoldIcons.AddComment),
                 contentDescription = stringResource(CoreUiR.string.common_new_session),
             )
         }
     }
     IconButton(onClick = { onOpenMenu(summary) }, shapes = IconButtonDefaults.shapes()) {
         Icon(
-            imageVector = Icons.Rounded.MoreVert,
+            painter = painterResource(EverfoldIcons.MoreVert),
             contentDescription = stringResource(R.string.session_menu_more_actions),
         )
     }

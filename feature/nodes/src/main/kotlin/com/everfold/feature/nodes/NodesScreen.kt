@@ -8,10 +8,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Add
-import androidx.compose.material.icons.rounded.Hub
-import androidx.compose.material.icons.rounded.Menu
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.ExtendedFloatingActionButton
@@ -32,12 +28,14 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.everfold.core.designsystem.component.EverfoldEmptyState
 import com.everfold.core.designsystem.component.EverfoldGroupedList
 import com.everfold.core.designsystem.component.EverfoldSectionHeader
+import com.everfold.core.designsystem.icon.EverfoldIcons
 import com.everfold.core.model.ConnectionProfile
 import com.everfold.core.ui.connection.labelRes
 import kotlinx.collections.immutable.ImmutableSet
@@ -132,7 +130,7 @@ private fun NodesScaffold(
                 navigationIcon = {
                     IconButton(onClick = onOpenDrawer, shapes = IconButtonDefaults.shapes()) {
                         Icon(
-                            imageVector = Icons.Rounded.Menu,
+                            painter = painterResource(EverfoldIcons.Menu),
                             contentDescription = stringResource(CoreUiR.string.common_open_menu),
                         )
                     }
@@ -145,7 +143,7 @@ private fun NodesScaffold(
             ExtendedFloatingActionButton(
                 onClick = onCreateNode,
                 expanded = fabExpanded,
-                icon = { Icon(imageVector = Icons.Rounded.Add, contentDescription = null) },
+                icon = { Icon(painter = painterResource(EverfoldIcons.Add), contentDescription = null) },
                 text = { Text(stringResource(R.string.nodes_add_action)) },
             )
         },
@@ -215,7 +213,7 @@ private fun NodesListContent(
                 EverfoldEmptyState(
                     title = stringResource(R.string.nodes_profiles_empty_title),
                     subtitle = stringResource(R.string.nodes_profiles_empty_subtitle),
-                    icon = Icons.Rounded.Hub,
+                    iconRes = EverfoldIcons.Hub,
                 )
             }
         } else {

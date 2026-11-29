@@ -1,5 +1,6 @@
 package com.everfold.feature.nodes
 
+import androidx.annotation.DrawableRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -8,10 +9,6 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.rememberTextFieldState
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.StickyNote2
-import androidx.compose.material.icons.rounded.DeleteOutline
-import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -26,12 +23,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.everfold.core.designsystem.component.EverfoldGroupedItem
 import com.everfold.core.designsystem.component.EverfoldGroupedList
+import com.everfold.core.designsystem.icon.EverfoldIcons
 import com.everfold.core.model.ConnectionProfile
 import com.everfold.core.ui.connection.summaryLine
 
@@ -61,13 +59,13 @@ internal fun NodeProfileActionSheet(
             EverfoldGroupedList {
                 EverfoldGroupedItem(index = 0, count = 2, onClick = onEditConfig) {
                     NodeSheetRow(
-                        icon = Icons.Rounded.Edit,
+                        iconRes = EverfoldIcons.Edit,
                         label = stringResource(R.string.nodes_action_edit),
                     )
                 }
                 EverfoldGroupedItem(index = 1, count = 2, onClick = onEditNote) {
                     NodeSheetRow(
-                        icon = Icons.AutoMirrored.Rounded.StickyNote2,
+                        iconRes = EverfoldIcons.StickyNote2,
                         label = stringResource(R.string.nodes_action_edit_note),
                     )
                 }
@@ -80,7 +78,7 @@ internal fun NodeProfileActionSheet(
                     onClick = onDelete,
                 ) {
                     NodeSheetRow(
-                        icon = Icons.Rounded.DeleteOutline,
+                        iconRes = EverfoldIcons.DeleteOutline,
                         label = stringResource(R.string.nodes_action_delete),
                         contentColor = MaterialTheme.colorScheme.error,
                     )
@@ -114,7 +112,7 @@ private fun NodeSheetHeader(profile: ConnectionProfile) {
 
 @Composable
 private fun NodeSheetRow(
-    icon: ImageVector,
+    @DrawableRes iconRes: Int,
     label: String,
     contentColor: Color = MaterialTheme.colorScheme.onSurface,
 ) {
@@ -123,7 +121,7 @@ private fun NodeSheetRow(
         horizontalArrangement = Arrangement.spacedBy(16.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Icon(imageVector = icon, contentDescription = null, tint = contentColor)
+        Icon(painter = painterResource(iconRes), contentDescription = null, tint = contentColor)
         Text(text = label, style = MaterialTheme.typography.bodyLarge, color = contentColor)
     }
 }

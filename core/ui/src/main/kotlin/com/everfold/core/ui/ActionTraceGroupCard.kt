@@ -1,5 +1,6 @@
 package com.everfold.core.ui
 
+import androidx.annotation.DrawableRes
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
@@ -14,16 +15,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.AutoAwesome
-import androidx.compose.material.icons.rounded.Build
-import androidx.compose.material.icons.rounded.CheckCircle
-import androidx.compose.material.icons.rounded.Code
-import androidx.compose.material.icons.rounded.Error
-import androidx.compose.material.icons.rounded.ExpandLess
-import androidx.compose.material.icons.rounded.ExpandMore
-import androidx.compose.material.icons.rounded.Hub
-import androidx.compose.material.icons.rounded.PauseCircle
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearWavyProgressIndicator
@@ -38,13 +29,14 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import com.everfold.core.designsystem.component.EverfoldGroupedItem
 import com.everfold.core.designsystem.component.EverfoldGroupedList
 import com.everfold.core.designsystem.component.EverfoldStatusPill
+import com.everfold.core.designsystem.icon.EverfoldIcons
 import com.everfold.core.designsystem.theme.LocalAnimationSpeed
 import com.everfold.core.designsystem.theme.effectsSpec
 import com.everfold.core.designsystem.theme.spatialSpec
@@ -157,7 +149,7 @@ private fun ActionGroupHeader(
             )
         }
         Icon(
-            imageVector = if (expanded) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore,
+            painter = painterResource(if (expanded) EverfoldIcons.ExpandLess else EverfoldIcons.ExpandMore),
             contentDescription = null,
             tint = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -173,7 +165,7 @@ private fun ActionGroupStatusIcon(
     when {
         isRunning && isPaused -> {
             Icon(
-                imageVector = Icons.Rounded.PauseCircle,
+                painter = painterResource(EverfoldIcons.PauseCircle),
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.tertiary,
                 modifier = Modifier.size(18.dp),
@@ -186,7 +178,7 @@ private fun ActionGroupStatusIcon(
 
         else -> {
             Icon(
-                imageVector = Icons.Rounded.CheckCircle,
+                painter = painterResource(EverfoldIcons.CheckCircle),
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.primary,
                 modifier = Modifier.size(18.dp),
@@ -203,7 +195,7 @@ private fun ActionTraceRow(trace: ActionTrace) {
         horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         Icon(
-            imageVector = trace.kind.toIcon(),
+            painter = painterResource(trace.kind.toIconRes()),
             contentDescription = null,
             tint = MaterialTheme.colorScheme.secondary,
             modifier = Modifier.padding(top = 2.dp).size(18.dp),
@@ -243,7 +235,7 @@ private fun ActionTraceRow(trace: ActionTrace) {
         }
         if (trace.status == ActionStatus.FAILED) {
             Icon(
-                imageVector = Icons.Rounded.Error,
+                painter = painterResource(EverfoldIcons.Error),
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.error,
                 modifier = Modifier.size(18.dp),
@@ -252,10 +244,11 @@ private fun ActionTraceRow(trace: ActionTrace) {
     }
 }
 
-private fun ActionKind.toIcon(): ImageVector =
+@DrawableRes
+private fun ActionKind.toIconRes(): Int =
     when (this) {
-        ActionKind.LLM_REQUEST -> Icons.Rounded.AutoAwesome
-        ActionKind.TOOL_CALL -> Icons.Rounded.Build
-        ActionKind.MCP_CALL -> Icons.Rounded.Hub
-        ActionKind.CODE_MODE -> Icons.Rounded.Code
+        ActionKind.LLM_REQUEST -> EverfoldIcons.AutoAwesome
+        ActionKind.TOOL_CALL -> EverfoldIcons.Build
+        ActionKind.MCP_CALL -> EverfoldIcons.Hub
+        ActionKind.CODE_MODE -> EverfoldIcons.Code
     }

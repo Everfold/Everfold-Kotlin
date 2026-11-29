@@ -29,10 +29,6 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.TextFieldLineLimits
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
-import androidx.compose.material.icons.rounded.Close
-import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilledTonalButton
@@ -55,6 +51,7 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
@@ -63,6 +60,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.everfold.core.designsystem.component.EverfoldEmptyState
 import com.everfold.core.designsystem.component.EverfoldSectionHeader
+import com.everfold.core.designsystem.icon.EverfoldIcons
 import com.everfold.core.designsystem.theme.LocalAnimationSpeed
 import com.everfold.core.designsystem.theme.effectsSpec
 import com.everfold.core.designsystem.theme.effectsSpecFor
@@ -219,7 +217,7 @@ private fun SessionSearchTopBar(
         ) {
             IconButton(onClick = onBack, shapes = IconButtonDefaults.shapes()) {
                 Icon(
-                    imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
+                    painter = painterResource(EverfoldIcons.ArrowBack),
                     contentDescription = stringResource(CoreUiR.string.common_back),
                 )
             }
@@ -240,7 +238,7 @@ private fun SessionSearchTopBar(
             ) {
                 IconButton(onClick = onClearQuery, shapes = IconButtonDefaults.shapes()) {
                     Icon(
-                        imageVector = Icons.Rounded.Close,
+                        painter = painterResource(EverfoldIcons.Close),
                         contentDescription = stringResource(R.string.session_search_clear_query),
                     )
                 }
@@ -355,7 +353,7 @@ private fun SessionSearchEmptyBody(
             EverfoldEmptyState(
                 title = stringResource(R.string.session_search_empty_title),
                 subtitle = stringResource(R.string.session_search_empty_subtitle),
-                icon = Icons.Rounded.Search,
+                iconRes = EverfoldIcons.Search,
             )
             if (hasCriteria) {
                 FilledTonalButton(onClick = onResetSearch, shapes = ButtonDefaults.shapes()) {

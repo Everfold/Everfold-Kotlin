@@ -19,8 +19,6 @@ import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.CloseFullscreen
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -36,9 +34,11 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.everfold.core.designsystem.icon.EverfoldIcons
 import com.everfold.core.model.LoopState
 import com.everfold.core.model.ModelDescriptor
 import com.everfold.core.model.ReasoningEffort
@@ -175,7 +175,7 @@ private fun FullscreenHeaderRow(
         }
         IconButton(onClick = onDismiss, shapes = IconButtonDefaults.shapes()) {
             Icon(
-                imageVector = Icons.Rounded.CloseFullscreen,
+                painter = painterResource(EverfoldIcons.CloseFullscreen),
                 contentDescription = stringResource(R.string.session_composer_collapse),
             )
         }

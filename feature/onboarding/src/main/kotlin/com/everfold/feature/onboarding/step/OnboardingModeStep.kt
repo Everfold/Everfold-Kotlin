@@ -1,5 +1,6 @@
 package com.everfold.feature.onboarding.step
 
+import androidx.annotation.DrawableRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -11,10 +12,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.CheckCircle
-import androidx.compose.material.icons.rounded.Cloud
-import androidx.compose.material.icons.rounded.Smartphone
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -23,11 +20,12 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.everfold.core.designsystem.component.EverfoldGroupedItem
 import com.everfold.core.designsystem.component.EverfoldGroupedList
+import com.everfold.core.designsystem.icon.EverfoldIcons
 import com.everfold.core.model.ConnectionMode
 import com.everfold.feature.onboarding.R
 
@@ -61,7 +59,7 @@ internal fun OnboardingModeStep(
                 count = 2,
                 title = stringResource(R.string.onboarding_mode_local_title),
                 subtitle = stringResource(R.string.onboarding_mode_local_subtitle),
-                icon = Icons.Rounded.Smartphone,
+                iconRes = EverfoldIcons.Smartphone,
                 selected = selectedMode == ConnectionMode.LOCAL_ONLY,
                 onClick = { onSelectMode(ConnectionMode.LOCAL_ONLY) },
             )
@@ -70,7 +68,7 @@ internal fun OnboardingModeStep(
                 count = 2,
                 title = stringResource(R.string.onboarding_mode_remote_title),
                 subtitle = stringResource(R.string.onboarding_mode_remote_subtitle),
-                icon = Icons.Rounded.Cloud,
+                iconRes = EverfoldIcons.Cloud,
                 selected = selectedMode == ConnectionMode.REMOTE,
                 onClick = { onSelectMode(ConnectionMode.REMOTE) },
             )
@@ -84,7 +82,7 @@ private fun ModeChoiceCard(
     count: Int,
     title: String,
     subtitle: String,
-    icon: ImageVector,
+    @DrawableRes iconRes: Int,
     selected: Boolean,
     onClick: () -> Unit,
 ) {
@@ -107,7 +105,7 @@ private fun ModeChoiceCard(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(14.dp),
         ) {
-            ModeIconBadge(icon = icon, selected = selected)
+            ModeIconBadge(iconRes = iconRes, selected = selected)
             Column(
                 modifier = Modifier.weight(1f),
                 verticalArrangement = Arrangement.spacedBy(4.dp),
@@ -117,7 +115,7 @@ private fun ModeChoiceCard(
             }
             if (selected) {
                 Icon(
-                    imageVector = Icons.Rounded.CheckCircle,
+                    painter = painterResource(EverfoldIcons.CheckCircle),
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.size(20.dp),
@@ -129,7 +127,7 @@ private fun ModeChoiceCard(
 
 @Composable
 private fun ModeIconBadge(
-    icon: ImageVector,
+    @DrawableRes iconRes: Int,
     selected: Boolean,
 ) {
     Surface(
@@ -150,7 +148,7 @@ private fun ModeIconBadge(
     ) {
         Box(contentAlignment = Alignment.Center) {
             Icon(
-                imageVector = icon,
+                painter = painterResource(iconRes),
                 contentDescription = null,
                 modifier = Modifier.size(20.dp),
             )

@@ -8,8 +8,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Palette
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -18,11 +16,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.everfold.core.designsystem.component.EverfoldConnectedButtonGroup
 import com.everfold.core.designsystem.component.EverfoldSectionHeader
 import com.everfold.core.designsystem.component.MonetTriToneDisc
+import com.everfold.core.designsystem.icon.EverfoldIcons
 import com.everfold.core.designsystem.theme.parseHexColorOrNull
 import com.everfold.core.designsystem.theme.rememberMonetSwatchPalette
 import com.everfold.core.designsystem.theme.toColor
@@ -121,7 +121,7 @@ private fun CustomAccentTile(
             ) {
                 Box(contentAlignment = Alignment.Center) {
                     Icon(
-                        imageVector = Icons.Rounded.Palette,
+                        painter = painterResource(EverfoldIcons.Palette),
                         contentDescription = null,
                         modifier = Modifier.size(22.dp),
                     )

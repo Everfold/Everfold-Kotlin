@@ -11,11 +11,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.CheckCircle
-import androidx.compose.material.icons.rounded.Close
-import androidx.compose.material.icons.rounded.QrCodeScanner
-import androidx.compose.material.icons.rounded.UploadFile
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
@@ -29,9 +24,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.everfold.core.designsystem.icon.EverfoldIcons
 import com.everfold.core.model.CertificatePayload
 import com.everfold.core.model.CertificateSource
 import com.everfold.core.ui.R
@@ -100,7 +97,7 @@ private fun SlotActionButtonsRow(
             modifier = Modifier.weight(1f),
         ) {
             Icon(
-                imageVector = Icons.Rounded.UploadFile,
+                painter = painterResource(EverfoldIcons.UploadFile),
                 contentDescription = null,
                 modifier = Modifier.size(18.dp),
             )
@@ -118,7 +115,7 @@ private fun SlotActionButtonsRow(
             modifier = Modifier.weight(1f),
         ) {
             Icon(
-                imageVector = Icons.Rounded.QrCodeScanner,
+                painter = painterResource(EverfoldIcons.QrCodeScanner),
                 contentDescription = null,
                 modifier = Modifier.size(18.dp),
             )
@@ -147,7 +144,7 @@ private fun SlotHeaderRow(
     ) {
         if (payload != null) {
             Icon(
-                imageVector = Icons.Rounded.CheckCircle,
+                painter = painterResource(EverfoldIcons.CheckCircle),
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.primary,
                 modifier = Modifier.size(18.dp),
@@ -178,7 +175,7 @@ private fun SlotHeaderRow(
         if (payload != null) {
             IconButton(onClick = onClear, shapes = IconButtonDefaults.shapes(), enabled = enabled) {
                 Icon(
-                    imageVector = Icons.Rounded.Close,
+                    painter = painterResource(EverfoldIcons.Close),
                     contentDescription = stringResource(R.string.conn_cert_clear),
                 )
             }

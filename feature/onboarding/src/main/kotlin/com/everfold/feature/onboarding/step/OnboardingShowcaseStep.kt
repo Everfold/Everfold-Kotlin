@@ -1,5 +1,6 @@
 package com.everfold.feature.onboarding.step
 
+import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateDpAsState
@@ -17,10 +18,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.PagerState
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Hub
-import androidx.compose.material.icons.rounded.Lan
-import androidx.compose.material.icons.rounded.Timeline
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialShapes
@@ -34,12 +31,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.everfold.core.designsystem.component.EverfoldLogo
+import com.everfold.core.designsystem.icon.EverfoldIcons
 import com.everfold.core.designsystem.theme.LocalAnimationSpeed
 import com.everfold.core.designsystem.theme.effectsSpec
 import com.everfold.core.designsystem.theme.spatialSpec
@@ -50,7 +48,7 @@ private const val UNSELECTED_DOT_WIDTH_DP = 8
 private const val DOT_HEIGHT_DP = 8
 
 private data class ShowcaseSlide(
-    val icon: ImageVector,
+    @param:DrawableRes val iconRes: Int,
     @param:StringRes val titleRes: Int,
     @param:StringRes val bodyRes: Int,
 )
@@ -58,17 +56,17 @@ private data class ShowcaseSlide(
 private val showcaseSlides =
     listOf(
         ShowcaseSlide(
-            icon = Icons.Rounded.Hub,
+            iconRes = EverfoldIcons.Hub,
             titleRes = R.string.onboarding_showcase_1_title,
             bodyRes = R.string.onboarding_showcase_1_body,
         ),
         ShowcaseSlide(
-            icon = Icons.Rounded.Timeline,
+            iconRes = EverfoldIcons.Timeline,
             titleRes = R.string.onboarding_showcase_2_title,
             bodyRes = R.string.onboarding_showcase_2_body,
         ),
         ShowcaseSlide(
-            icon = Icons.Rounded.Lan,
+            iconRes = EverfoldIcons.Lan,
             titleRes = R.string.onboarding_showcase_3_title,
             bodyRes = R.string.onboarding_showcase_3_body,
         ),
@@ -171,7 +169,7 @@ private fun ShowcaseSlideCard(slide: ShowcaseSlide) {
             ) {
                 Box(contentAlignment = Alignment.Center) {
                     Icon(
-                        imageVector = slide.icon,
+                        painter = painterResource(slide.iconRes),
                         contentDescription = null,
                         tint = MaterialTheme.colorScheme.onPrimaryContainer,
                         modifier = Modifier.size(28.dp),

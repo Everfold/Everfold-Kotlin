@@ -10,12 +10,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
-import androidx.compose.material.icons.rounded.Check
-import androidx.compose.material.icons.rounded.Close
-import androidx.compose.material.icons.rounded.Language
-import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
@@ -33,10 +27,12 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.everfold.core.designsystem.component.EverfoldGroupedItem
 import com.everfold.core.designsystem.component.EverfoldGroupedList
+import com.everfold.core.designsystem.icon.EverfoldIcons
 import com.everfold.core.model.AppLanguage
 import com.everfold.core.ui.R
 import com.everfold.core.ui.component.SyncedOutlinedTextField
@@ -64,7 +60,7 @@ fun LanguageEntryCard(
                 ) {
                     Box(contentAlignment = Alignment.Center) {
                         Icon(
-                            imageVector = Icons.Rounded.Language,
+                            painter = painterResource(EverfoldIcons.Language),
                             contentDescription = null,
                             modifier = Modifier.size(20.dp),
                         )
@@ -85,7 +81,7 @@ fun LanguageEntryCard(
                     )
                 }
                 Icon(
-                    imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowRight,
+                    painter = painterResource(EverfoldIcons.KeyboardArrowRight),
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -253,7 +249,7 @@ private fun LanguageOptionRow(
         }
         if (selected) {
             Icon(
-                imageVector = Icons.Rounded.Check,
+                painter = painterResource(EverfoldIcons.Check),
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.onSecondaryContainer,
                 modifier = Modifier.size(20.dp),
@@ -272,11 +268,11 @@ private fun LanguageSearchField(
         value = query,
         onValueChange = onQueryChange,
         placeholder = { Text(stringResource(R.string.language_search_hint)) },
-        leadingIcon = { Icon(imageVector = Icons.Rounded.Search, contentDescription = null) },
+        leadingIcon = { Icon(painter = painterResource(EverfoldIcons.Search), contentDescription = null) },
         trailingIcon = {
             if (query.isNotEmpty()) {
                 IconButton(onClick = { onQueryChange("") }, shapes = IconButtonDefaults.shapes()) {
-                    Icon(imageVector = Icons.Rounded.Close, contentDescription = null)
+                    Icon(painter = painterResource(EverfoldIcons.Close), contentDescription = null)
                 }
             }
         },

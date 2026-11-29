@@ -15,12 +15,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.CheckCircle
-import androidx.compose.material.icons.rounded.Close
-import androidx.compose.material.icons.rounded.FolderOpen
-import androidx.compose.material.icons.rounded.Hub
-import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -41,12 +35,14 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.everfold.core.designsystem.component.EverfoldGroupedItem
 import com.everfold.core.designsystem.component.EverfoldGroupedList
+import com.everfold.core.designsystem.icon.EverfoldIcons
 import com.everfold.core.model.NodeDescriptor
 import com.everfold.core.model.NodeStatus
 import com.everfold.core.model.SessionRuntimeContext
@@ -188,11 +184,11 @@ private fun ContextSearchField(
         value = query,
         onValueChange = onQueryChange,
         placeholder = { Text(stringResource(R.string.session_context_search_hint)) },
-        leadingIcon = { Icon(imageVector = Icons.Rounded.Search, contentDescription = null) },
+        leadingIcon = { Icon(painter = painterResource(EverfoldIcons.Search), contentDescription = null) },
         trailingIcon = {
             if (query.isNotEmpty()) {
                 IconButton(onClick = { onQueryChange("") }, shapes = IconButtonDefaults.shapes()) {
-                    Icon(imageVector = Icons.Rounded.Close, contentDescription = null)
+                    Icon(painter = painterResource(EverfoldIcons.Close), contentDescription = null)
                 }
             }
         },
@@ -240,7 +236,7 @@ private fun RelayHeaderRow(relayName: String) {
         horizontalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         Icon(
-            imageVector = Icons.Rounded.Hub,
+            painter = painterResource(EverfoldIcons.Hub),
             contentDescription = null,
             tint = MaterialTheme.colorScheme.primary,
             modifier = Modifier.size(16.dp),
@@ -348,7 +344,7 @@ private fun WorkspaceOptionCard(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 Icon(
-                    imageVector = Icons.Rounded.FolderOpen,
+                    painter = painterResource(EverfoldIcons.FolderOpen),
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.size(18.dp),
@@ -363,7 +359,7 @@ private fun WorkspaceOptionCard(
                 WorkspacePermissionBadge(permission = workspace.permissionLevel)
                 if (selected) {
                     Icon(
-                        imageVector = Icons.Rounded.CheckCircle,
+                        painter = painterResource(EverfoldIcons.CheckCircle),
                         contentDescription = null,
                         tint = MaterialTheme.colorScheme.primary,
                         modifier = Modifier.size(18.dp),

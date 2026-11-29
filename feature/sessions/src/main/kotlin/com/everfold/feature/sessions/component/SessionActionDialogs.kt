@@ -1,5 +1,6 @@
 package com.everfold.feature.sessions.component
 
+import androidx.annotation.DrawableRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -10,12 +11,6 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.KeyboardActionHandler
 import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.rememberTextFieldState
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Archive
-import androidx.compose.material.icons.rounded.DeleteOutline
-import androidx.compose.material.icons.rounded.Edit
-import androidx.compose.material.icons.rounded.PushPin
-import androidx.compose.material.icons.rounded.Unarchive
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -34,13 +29,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.everfold.core.designsystem.component.EverfoldGroupedItem
 import com.everfold.core.designsystem.component.EverfoldGroupedList
+import com.everfold.core.designsystem.icon.EverfoldIcons
 import com.everfold.core.model.AgentSessionSummary
 import com.everfold.core.model.LoopState
 import com.everfold.feature.sessions.R
@@ -48,7 +44,7 @@ import com.everfold.feature.sessions.R
 private const val DELETE_CONTAINER_ALPHA = 0.45f
 
 private data class SheetActionEntry(
-    val icon: ImageVector,
+    @param:DrawableRes val iconRes: Int,
     val label: String,
     val onClick: () -> Unit,
 )
@@ -78,7 +74,7 @@ fun SessionActionBottomSheet(
             EverfoldGroupedList {
                 actions.forEachIndexed { index, action ->
                     EverfoldGroupedItem(index = index, count = actions.size, onClick = action.onClick) {
-                        SheetActionRow(icon = action.icon, label = action.label)
+                        SheetActionRow(iconRes = action.iconRes, label = action.label)
                     }
                 }
             }
@@ -90,7 +86,7 @@ fun SessionActionBottomSheet(
                     onClick = onDelete,
                 ) {
                     SheetActionRow(
-                        icon = Icons.Rounded.DeleteOutline,
+                        iconRes = EverfoldIcons.DeleteOutline,
                         label = stringResource(R.string.session_action_delete),
                         contentColor = MaterialTheme.colorScheme.error,
                     )
@@ -110,12 +106,12 @@ private fun buildSessionSheetActions(
     buildList {
         if (!summary.isArchived) {
             val pinRes = if (summary.isPinned) R.string.session_action_unpin else R.string.session_action_pin
-            add(SheetActionEntry(icon = Icons.Rounded.PushPin, label = stringResource(pinRes), onClick = onTogglePin))
+            add(SheetActionEntry(iconRes = EverfoldIcons.PushPin, label = stringResource(pinRes), onClick = onTogglePin))
         }
-        add(SheetActionEntry(icon = Icons.Rounded.Edit, label = stringResource(R.string.session_action_rename), onClick = onRename))
-        val archiveIcon = if (summary.isArchived) Icons.Rounded.Unarchive else Icons.Rounded.Archive
+        add(SheetActionEntry(iconRes = EverfoldIcons.Edit, label = stringResource(R.string.session_action_rename), onClick = onRename))
+        val archiveIconRes = if (summary.isArchived) EverfoldIcons.Unarchive else EverfoldIcons.Archive
         val archiveRes = if (summary.isArchived) R.string.session_action_unarchive else R.string.session_action_archive
-        add(SheetActionEntry(icon = archiveIcon, label = stringResource(archiveRes), onClick = onToggleArchive))
+        add(SheetActionEntry(iconRes = archiveIconRes, label = stringResource(archiveRes), onClick = onToggleArchive))
     }
 
 @Composable
@@ -142,7 +138,7 @@ private fun SheetSessionHeader(summary: AgentSessionSummary) {
 
 @Composable
 private fun SheetActionRow(
-    icon: ImageVector,
+    @DrawableRes iconRes: Int,
     label: String,
     contentColor: Color = MaterialTheme.colorScheme.onSurface,
 ) {
@@ -151,7 +147,7 @@ private fun SheetActionRow(
         horizontalArrangement = Arrangement.spacedBy(16.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Icon(imageVector = icon, contentDescription = null, tint = contentColor)
+        Icon(painter = painterResource(iconRes), contentDescription = null, tint = contentColor)
         Text(text = label, style = MaterialTheme.typography.bodyLarge, color = contentColor)
     }
 }

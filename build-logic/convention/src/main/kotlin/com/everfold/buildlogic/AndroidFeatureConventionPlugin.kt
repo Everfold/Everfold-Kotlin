@@ -18,7 +18,6 @@ class AndroidFeatureConventionPlugin : Plugin<Project> {
                 add("implementation", project(":core:ui"))
 
                 add("implementation", libs.findLibrary("androidx-compose-material3").get())
-                add("implementation", libs.findLibrary("androidx-compose-material-icons-extended").get())
                 add("implementation", libs.findLibrary("androidx-compose-ui").get())
                 add("implementation", libs.findLibrary("androidx-lifecycle-runtime-compose").get())
                 add("implementation", libs.findLibrary("androidx-lifecycle-viewmodel-compose").get())

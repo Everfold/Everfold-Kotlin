@@ -14,10 +14,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Close
-import androidx.compose.material.icons.rounded.Description
-import androidx.compose.material.icons.rounded.Image
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -29,9 +25,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.everfold.core.designsystem.icon.EverfoldIcons
 import com.everfold.core.model.SessionAttachment
 import com.everfold.feature.sessions.R
 import kotlinx.collections.immutable.ImmutableList
@@ -108,7 +106,7 @@ private fun AttachmentChipItem(
             horizontalArrangement = Arrangement.spacedBy(6.dp),
         ) {
             Icon(
-                imageVector = if (attachment.isImage) Icons.Rounded.Image else Icons.Rounded.Description,
+                painter = painterResource(if (attachment.isImage) EverfoldIcons.Image else EverfoldIcons.Description),
                 contentDescription = null,
                 modifier = Modifier.size(16.dp),
             )
@@ -125,7 +123,7 @@ private fun AttachmentChipItem(
                 modifier = Modifier.size(24.dp),
             ) {
                 Icon(
-                    imageVector = Icons.Rounded.Close,
+                    painter = painterResource(EverfoldIcons.Close),
                     contentDescription = stringResource(R.string.session_composer_remove_attachment),
                     modifier = Modifier.size(14.dp),
                 )

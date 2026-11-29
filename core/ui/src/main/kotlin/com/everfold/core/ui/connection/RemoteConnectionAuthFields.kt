@@ -7,9 +7,6 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.TextObfuscationMode
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Visibility
-import androidx.compose.material.icons.rounded.VisibilityOff
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -26,9 +23,11 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import com.everfold.core.designsystem.icon.EverfoldIcons
 import com.everfold.core.model.CertificatePayload
 import com.everfold.core.model.NatsAuthType
 import com.everfold.core.model.RemoteTransportConfig
@@ -192,7 +191,7 @@ private fun SecretTextField(
                 enabled = enabled,
             ) {
                 Icon(
-                    imageVector = if (visible) Icons.Rounded.VisibilityOff else Icons.Rounded.Visibility,
+                    painter = painterResource(if (visible) EverfoldIcons.VisibilityOff else EverfoldIcons.Visibility),
                     contentDescription =
                         stringResource(
                             if (visible) R.string.conn_secret_hide else R.string.conn_secret_show,

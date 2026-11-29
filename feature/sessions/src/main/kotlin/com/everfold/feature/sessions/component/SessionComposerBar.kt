@@ -19,16 +19,6 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.text.input.TextFieldLineLimits
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.Send
-import androidx.compose.material.icons.rounded.Add
-import androidx.compose.material.icons.rounded.Description
-import androidx.compose.material.icons.rounded.Image
-import androidx.compose.material.icons.rounded.KeyboardArrowDown
-import androidx.compose.material.icons.rounded.OpenInFull
-import androidx.compose.material.icons.rounded.Pause
-import androidx.compose.material.icons.rounded.PlayArrow
-import androidx.compose.material.icons.rounded.Stop
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.DropdownMenuGroup
 import androidx.compose.material3.DropdownMenuItem
@@ -52,9 +42,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.everfold.core.designsystem.icon.EverfoldIcons
 import com.everfold.core.designsystem.theme.LocalAnimationSpeed
 import com.everfold.core.designsystem.theme.effectsSpec
 import com.everfold.core.designsystem.theme.spatialSpec
@@ -193,7 +185,7 @@ private fun ComposerTextInputRow(
             modifier = Modifier.size(32.dp),
         ) {
             Icon(
-                imageVector = Icons.Rounded.OpenInFull,
+                painter = painterResource(EverfoldIcons.OpenInFull),
                 contentDescription = stringResource(R.string.session_composer_expand),
                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.size(16.dp),
@@ -253,7 +245,7 @@ private fun ComposerAttachMenuButton(
             modifier = Modifier.size(36.dp),
         ) {
             Icon(
-                imageVector = Icons.Rounded.Add,
+                painter = painterResource(EverfoldIcons.Add),
                 contentDescription = stringResource(R.string.session_composer_attach),
                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.size(20.dp),
@@ -268,7 +260,7 @@ private fun ComposerAttachMenuButton(
                     },
                     text = { Text(stringResource(R.string.session_composer_pick_file)) },
                     shape = MenuDefaults.itemShape(index = 0, count = 2).shape,
-                    leadingIcon = { Icon(imageVector = Icons.Rounded.Description, contentDescription = null) },
+                    leadingIcon = { Icon(painter = painterResource(EverfoldIcons.Description), contentDescription = null) },
                 )
                 DropdownMenuItem(
                     onClick = {
@@ -277,7 +269,7 @@ private fun ComposerAttachMenuButton(
                     },
                     text = { Text(stringResource(R.string.session_composer_pick_image)) },
                     shape = MenuDefaults.itemShape(index = 1, count = 2).shape,
-                    leadingIcon = { Icon(imageVector = Icons.Rounded.Image, contentDescription = null) },
+                    leadingIcon = { Icon(painter = painterResource(EverfoldIcons.Image), contentDescription = null) },
                 )
             }
         }
@@ -309,7 +301,7 @@ private fun ComposerModelEffortPill(
                 modifier = Modifier.weight(1f, fill = false),
             )
             Icon(
-                imageVector = Icons.Rounded.KeyboardArrowDown,
+                painter = painterResource(EverfoldIcons.KeyboardArrowDown),
                 contentDescription = stringResource(R.string.session_composer_select_model),
                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.size(16.dp),
@@ -377,7 +369,7 @@ private fun IdleSendButton(
         modifier = Modifier.size(36.dp),
     ) {
         Icon(
-            imageVector = Icons.AutoMirrored.Rounded.Send,
+            painter = painterResource(EverfoldIcons.Send),
             contentDescription = stringResource(R.string.session_detail_send),
             modifier = Modifier.size(18.dp),
         )
@@ -399,7 +391,7 @@ private fun RunningLoopButtons(
                 contentPadding = SplitButtonDefaults.ExtraSmallLeadingButtonContentPadding,
             ) {
                 Icon(
-                    imageVector = Icons.Rounded.Pause,
+                    painter = painterResource(EverfoldIcons.Pause),
                     contentDescription = stringResource(R.string.session_composer_pause),
                     modifier = Modifier.size(18.dp),
                 )
@@ -417,7 +409,7 @@ private fun RunningLoopButtons(
                 contentPadding = SplitButtonDefaults.ExtraSmallTrailingButtonContentPadding,
             ) {
                 Icon(
-                    imageVector = Icons.Rounded.Stop,
+                    painter = painterResource(EverfoldIcons.Stop),
                     contentDescription = stringResource(R.string.session_detail_stop),
                     modifier = Modifier.size(18.dp),
                 )
@@ -443,7 +435,7 @@ private fun PausedLoopButtons(
                 contentPadding = SplitButtonDefaults.ExtraSmallLeadingButtonContentPadding,
             ) {
                 Icon(
-                    imageVector = if (hasInput) Icons.AutoMirrored.Rounded.Send else Icons.Rounded.PlayArrow,
+                    painter = painterResource(if (hasInput) EverfoldIcons.Send else EverfoldIcons.PlayArrow),
                     contentDescription =
                         stringResource(
                             if (hasInput) R.string.session_composer_send_resume else R.string.session_composer_resume,
@@ -460,7 +452,7 @@ private fun PausedLoopButtons(
                 contentPadding = SplitButtonDefaults.ExtraSmallTrailingButtonContentPadding,
             ) {
                 Icon(
-                    imageVector = Icons.Rounded.Stop,
+                    painter = painterResource(EverfoldIcons.Stop),
                     contentDescription = stringResource(R.string.session_detail_stop),
                     modifier = Modifier.size(18.dp),
                 )

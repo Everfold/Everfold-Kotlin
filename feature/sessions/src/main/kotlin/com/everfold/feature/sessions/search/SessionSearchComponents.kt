@@ -1,5 +1,6 @@
 package com.everfold.feature.sessions.search
 
+import androidx.annotation.DrawableRes
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -12,12 +13,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Check
-import androidx.compose.material.icons.rounded.Close
-import androidx.compose.material.icons.rounded.ExpandMore
-import androidx.compose.material.icons.rounded.FolderOpen
-import androidx.compose.material.icons.rounded.Hub
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.AssistChipDefaults
 import androidx.compose.material3.DropdownMenuGroup
@@ -39,7 +34,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
@@ -50,6 +45,7 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import com.everfold.core.designsystem.component.EverfoldGroupedItem
 import com.everfold.core.designsystem.component.EverfoldStatusPill
+import com.everfold.core.designsystem.icon.EverfoldIcons
 import com.everfold.core.designsystem.theme.LocalAnimationSpeed
 import com.everfold.core.designsystem.theme.spatialSpec
 import com.everfold.core.model.LoopState
@@ -121,7 +117,7 @@ internal fun SessionSearchFilterRow(
                     onClick = { onDismissIme().also { onClearFilters() } },
                     leadingIcon = {
                         Icon(
-                            imageVector = Icons.Rounded.Close,
+                            painter = painterResource(EverfoldIcons.Close),
                             contentDescription = null,
                             modifier = Modifier.size(AssistChipDefaults.IconSize),
                         )
@@ -146,7 +142,7 @@ private fun ArchivedToggleChip(
             if (selected) {
                 {
                     Icon(
-                        imageVector = Icons.Rounded.Check,
+                        painter = painterResource(EverfoldIcons.Check),
                         contentDescription = null,
                         modifier = Modifier.size(FilterChipDefaults.IconSize),
                     )
@@ -206,7 +202,7 @@ private fun <T> OptionFilterChip(
             label = { Text(text = chipLabel, maxLines = 1, overflow = TextOverflow.Ellipsis) },
             trailingIcon = {
                 Icon(
-                    imageVector = Icons.Rounded.ExpandMore,
+                    painter = painterResource(EverfoldIcons.ExpandMore),
                     contentDescription = null,
                     modifier = Modifier.size(18.dp).rotate(chevronRotation),
                 )
@@ -251,7 +247,7 @@ private fun FilterOptionMenuItem(
         shapes = MenuDefaults.itemShape(index = index, count = count),
         selectedLeadingIcon = {
             Icon(
-                imageVector = Icons.Rounded.Check,
+                painter = painterResource(EverfoldIcons.Check),
                 contentDescription = null,
                 modifier = Modifier.size(18.dp),
             )
@@ -354,14 +350,14 @@ private fun SearchHitMetadataRow(
                 contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
-        MetadataTag(icon = Icons.Rounded.FolderOpen, label = workspaceName)
-        MetadataTag(icon = Icons.Rounded.Hub, label = nodeName)
+        MetadataTag(iconRes = EverfoldIcons.FolderOpen, label = workspaceName)
+        MetadataTag(iconRes = EverfoldIcons.Hub, label = nodeName)
     }
 }
 
 @Composable
 private fun MetadataTag(
-    icon: ImageVector,
+    @DrawableRes iconRes: Int,
     label: String,
     modifier: Modifier = Modifier,
 ) {
@@ -371,7 +367,7 @@ private fun MetadataTag(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(
-            imageVector = icon,
+            painter = painterResource(iconRes),
             contentDescription = null,
             tint = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.size(14.dp),

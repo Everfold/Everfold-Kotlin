@@ -1,5 +1,6 @@
 package com.everfold.core.ui.appearance
 
+import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
@@ -13,11 +14,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.BrightnessAuto
-import androidx.compose.material.icons.rounded.DarkMode
-import androidx.compose.material.icons.rounded.LightMode
-import androidx.compose.material.icons.rounded.Wallpaper
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -26,7 +22,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -34,6 +30,7 @@ import com.everfold.core.designsystem.component.EverfoldConnectedButtonGroup
 import com.everfold.core.designsystem.component.EverfoldGroupedItem
 import com.everfold.core.designsystem.component.EverfoldSectionHeader
 import com.everfold.core.designsystem.component.MonetTriToneDisc
+import com.everfold.core.designsystem.icon.EverfoldIcons
 import com.everfold.core.designsystem.theme.rememberMonetSwatchPalette
 import com.everfold.core.designsystem.theme.toColor
 import com.everfold.core.model.SeedColorPreset
@@ -64,7 +61,7 @@ fun ThemeModeSection(
             label = { mode -> stringResource(mode.labelRes()) },
             icon = { mode ->
                 Icon(
-                    imageVector = mode.icon(),
+                    painter = painterResource(mode.iconRes()),
                     contentDescription = null,
                     modifier = Modifier.size(18.dp),
                 )
@@ -98,7 +95,7 @@ fun MonetDynamicCard(
             ) {
                 Box(contentAlignment = Alignment.Center) {
                     Icon(
-                        imageVector = Icons.Rounded.Wallpaper,
+                        painter = painterResource(EverfoldIcons.Wallpaper),
                         contentDescription = null,
                         modifier = Modifier.size(20.dp),
                     )
@@ -224,11 +221,12 @@ fun AccentColorCarousel(
     }
 }
 
-private fun ThemeMode.icon(): ImageVector =
+@DrawableRes
+private fun ThemeMode.iconRes(): Int =
     when (this) {
-        ThemeMode.SYSTEM -> Icons.Rounded.BrightnessAuto
-        ThemeMode.LIGHT -> Icons.Rounded.LightMode
-        ThemeMode.DARK -> Icons.Rounded.DarkMode
+        ThemeMode.SYSTEM -> EverfoldIcons.BrightnessAuto
+        ThemeMode.LIGHT -> EverfoldIcons.LightMode
+        ThemeMode.DARK -> EverfoldIcons.DarkMode
     }
 
 @StringRes

@@ -15,14 +15,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.AddComment
-import androidx.compose.material.icons.rounded.ChatBubbleOutline
-import androidx.compose.material.icons.rounded.Hub
-import androidx.compose.material.icons.rounded.Inventory2
-import androidx.compose.material.icons.rounded.PushPin
-import androidx.compose.material.icons.rounded.Search
-import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
@@ -40,10 +32,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.everfold.android.R
+import com.everfold.core.designsystem.icon.EverfoldIcons
 import com.everfold.core.model.AgentSessionSummary
 import com.everfold.core.model.LoopState
 import kotlinx.collections.immutable.ImmutableList
@@ -131,7 +125,7 @@ private fun DrawerTopActionRow(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Icon(
-                    imageVector = Icons.Rounded.Search,
+                    painter = painterResource(EverfoldIcons.Search),
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -152,7 +146,7 @@ private fun DrawerTopActionRow(
             colors = newSessionColors,
         ) {
             Icon(
-                imageVector = Icons.Rounded.AddComment,
+                painter = painterResource(EverfoldIcons.AddComment),
                 contentDescription = stringResource(CoreUiR.string.common_new_session),
             )
         }
@@ -217,7 +211,7 @@ private fun DrawerSessionsList(
         if (archivedCount > 0) {
             item(key = "archived-entry") {
                 NavigationDrawerItem(
-                    icon = { Icon(Icons.Rounded.Inventory2, contentDescription = null) },
+                    icon = { Icon(painter = painterResource(EverfoldIcons.Inventory2), contentDescription = null) },
                     label = { Text(stringResource(R.string.drawer_archived_sessions)) },
                     badge = { Text(archivedCount.toString()) },
                     selected = isArchivedSelected,
@@ -286,7 +280,7 @@ private fun DrawerSessionRowContent(summary: AgentSessionSummary) {
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Icon(
-            imageVector = if (summary.isPinned) Icons.Rounded.PushPin else Icons.Rounded.ChatBubbleOutline,
+            painter = painterResource(if (summary.isPinned) EverfoldIcons.PushPin else EverfoldIcons.ChatBubbleOutline),
             contentDescription = null,
         )
         Box(modifier = Modifier.weight(1f)) {
@@ -312,14 +306,14 @@ private fun DrawerBottomDestinations(
 ) {
     Column(modifier = Modifier.padding(bottom = 12.dp)) {
         NavigationDrawerItem(
-            icon = { Icon(Icons.Rounded.Hub, contentDescription = null) },
+            icon = { Icon(painter = painterResource(EverfoldIcons.Hub), contentDescription = null) },
             label = { Text(stringResource(R.string.drawer_nodes)) },
             selected = isNodesSelected,
             onClick = onOpenNodes,
             modifier = Modifier.padding(NavigationDrawerItemDefaults.ItemPadding),
         )
         NavigationDrawerItem(
-            icon = { Icon(Icons.Rounded.Tune, contentDescription = null) },
+            icon = { Icon(painter = painterResource(EverfoldIcons.Tune), contentDescription = null) },
             label = { Text(stringResource(R.string.drawer_settings)) },
             selected = isSettingsSelected,
             onClick = onOpenSettings,

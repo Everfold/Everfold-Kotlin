@@ -71,7 +71,6 @@ dependencies {
     implementation(libs.androidx.biometric)
     implementation(libs.androidx.browser)
     implementation(libs.androidx.compose.animation.graphics)
-    implementation(libs.androidx.compose.material.icons.extended)
     implementation(libs.androidx.compose.material3)
     implementation(libs.androidx.compose.material3.a2ui)
     implementation(libs.androidx.compose.material3.adaptive)
