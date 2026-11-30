@@ -22,7 +22,7 @@
         tools:targetApi="tiramisu">
         <activity
             android:name=".MainActivity"
-            android:configChanges="locale|layoutDirection"
+            android:configChanges="locale|layoutDirection|screenLayout|grammaticalGender"
             android:exported="true"
             android:launchMode="singleTop"
             android:theme="@style/Theme.Everfold.Starting"
