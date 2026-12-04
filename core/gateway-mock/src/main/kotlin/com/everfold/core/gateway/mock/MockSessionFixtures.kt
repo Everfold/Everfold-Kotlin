@@ -76,9 +76,12 @@ internal object MockSessionFixtures {
             ObservedItem.AssistantMessage(
                 id = "msg-gw-a-1",
                 markdown =
-                    "已排查 WebSocket 心跳与退避策略：\n\n" +
-                        "- 当前指数退避未重置抖动上限，建议将最大重试间隔收紧至 15s。\n" +
-                        "- 请确认是否允许在断网恢复时立即触发一次轻量探活。",
+                    """
+                    已排查 WebSocket 心跳与退避策略：
+
+                    - 当前指数退避未重置抖动上限，建议将最大重试间隔收紧至 15s。
+                    - 请确认是否允许在断网恢复时立即触发一次轻量探活。
+                    """.trimIndent(),
                 timestampLabel = "12 分钟前",
             ),
         )
@@ -134,9 +137,12 @@ internal object MockSessionFixtures {
             ObservedItem.AssistantMessage(
                 id = "msg-perf-a-1",
                 markdown =
-                    "定位到两处优化点：\n\n" +
-                        "1. 为 `LazyColumn` 所有 item 显式提供稳定的 `key`，避免重组抖动。\n" +
-                        "2. 动画统一接入 `MotionDurationScale`，跟随全局动画速度配置。",
+                    """
+                    定位到两处优化点：
+
+                    1. 为 `LazyColumn` 所有 item 显式提供稳定的 `key`，避免重组抖动。
+                    2. 动画统一接入 `MotionDurationScale`，跟随全局动画速度配置。
+                    """.trimIndent(),
                 timestampLabel = "2 小时前",
             ),
         )
@@ -195,9 +201,12 @@ internal object MockSessionFixtures {
             ObservedItem.AssistantMessage(
                 id = "msg-sb-a-1",
                 markdown =
-                    "沙箱权限回归检测发现异常：\n\n" +
-                        "- 越界写入已被内核沙箱成功拦截。\n" +
-                        "- 但临时工作区的快照回滚脚本因只读挂载未完成清理。",
+                    """
+                    沙箱权限回归检测发现异常：
+
+                    - 越界写入已被内核沙箱成功拦截。
+                    - 但临时工作区的快照回滚脚本因只读挂载未完成清理。
+                    """.trimIndent(),
                 timestampLabel = "昨天",
             ),
         )
