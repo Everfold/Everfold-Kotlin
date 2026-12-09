@@ -1,5 +1,6 @@
 package com.everfold.buildlogic
 
+import com.android.build.api.dsl.Lint
 import org.gradle.api.JavaVersion
 import org.gradle.api.Plugin
 import org.gradle.api.Project
@@ -13,6 +14,7 @@ class JvmLibraryConventionPlugin : Plugin<Project> {
         with(target) {
             pluginManager.apply("org.jetbrains.kotlin.jvm")
             pluginManager.apply("org.jetbrains.kotlin.plugin.serialization")
+            pluginManager.apply("com.android.lint")
 
             extensions.configure<JavaPluginExtension> {
                 sourceCompatibility = JavaVersion.VERSION_17
@@ -23,6 +25,11 @@ class JvmLibraryConventionPlugin : Plugin<Project> {
                 compilerOptions {
                     jvmTarget.set(JvmTarget.JVM_17)
                 }
+            }
+
+            extensions.configure<Lint> {
+                abortOnError = true
+                warningsAsErrors = false
             }
         }
     }
