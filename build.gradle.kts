@@ -44,7 +44,7 @@ spotless {
 
     kotlin {
         target("**/src/**/*.kt")
-        targetExclude("**/build/**", ".agents/**")
+        targetExclude("**/build/**", ".agents/**", ".direnv/**")
         ktlint(libs.versions.ktlint.get())
             .customRuleSets(
                 listOf(
@@ -58,14 +58,14 @@ spotless {
     }
     kotlinGradle {
         target("**/*.gradle.kts")
-        targetExclude("**/build/**", ".gradle/**", ".agents/**")
+        targetExclude("**/build/**", ".gradle/**", ".agents/**", ".direnv/**")
         ktlint(libs.versions.ktlint.get())
         trimTrailingWhitespace()
         endWithNewline()
     }
     format("xml") {
         target("**/src/**/*.xml")
-        targetExclude("**/build/**", ".agents/**")
+        targetExclude("**/build/**", ".agents/**", ".direnv/**")
         leadingTabsToSpaces(4)
         trimTrailingWhitespace()
         endWithNewline()
@@ -93,7 +93,7 @@ spotless {
             "**/keepRules/**/*.keep",
             "**/proguard-rules.pro",
         )
-        targetExclude("local.properties", "**/build/**", ".agents/**")
+        targetExclude("local.properties", "**/build/**", ".agents/**", ".direnv/**")
         trimTrailingWhitespace()
         endWithNewline()
     }
